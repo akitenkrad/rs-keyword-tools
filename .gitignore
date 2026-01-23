@@ -185,3 +185,6 @@ cython_debug/
 .vscode
 /docker-compose.yml
 unidic-cwj*
+
+/.claude
+thoughts
