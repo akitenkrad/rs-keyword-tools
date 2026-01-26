@@ -48,6 +48,43 @@ This is a Rust workspace with a single crate (`keyword-tools`) that publishes as
 - The `rsc.json` format: array of objects with fields `word`, `alias`, `score`, `language`, `category`
 - User dictionary CSV format: `word,1000,1000,0,Custom Noun,reading`
 
+## Adding Keywords
+
+Keywords are stored in `keyword-tools/rsc/rsc.json` in alphabetical order.
+
+**Entry format:**
+```json
+{
+    "category": "Topic",
+    "language": "English",
+    "word": "KeywordName",
+    "alias": "KeywordName",
+    "score": 3
+}
+```
+
+**Fields:**
+| Field | Description |
+|-------|-------------|
+| `word` | The keyword to match (case-insensitive for English) |
+| `alias` | Display name (usually same as word) |
+| `score` | Importance: 1 (low) ~ 10 (high). Frameworks/tools typically 1-3, core concepts 10 |
+| `language` | `English` or `Japanese` |
+| `category` | One of: `MachineLearning`, `NaturalLanguageProcessing`, `Security`, `Organization`, `ComputerVision`, `Item`, `Topic`, `Task`, `Other` |
+
+**Steps to add a keyword:**
+1. Find the alphabetical insertion point in `keyword-tools/rsc/rsc.json`
+2. Add the entry with proper JSON formatting (trailing comma on previous entry)
+3. Run `cargo test --lib` to verify
+
+**Category guidelines:**
+- `Topic` — Frameworks, libraries, tools (React, PyTorch, Bevy)
+- `Organization` — Companies, institutions (Google, OpenAI)
+- `MachineLearning` — ML concepts, algorithms (Gradient Descent, Bias)
+- `NaturalLanguageProcessing` — NLP-specific terms (BERT, Tokenization)
+- `ComputerVision` — CV-specific terms (YOLO, Object Detection)
+- `Security` — Security-related terms (Encryption, Vulnerability)
+
 ## CI
 
 CircleCI (external pipeline, not checked into repo).
