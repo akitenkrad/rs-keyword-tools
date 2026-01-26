@@ -847,6 +847,13 @@
         "score": 10
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "Bevy",
+        "alias": "Bevy",
+        "score": 3
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Bi-directional",
@@ -10253,6 +10260,20 @@
         "word": "責任あるAI",
         "alias": "Responsible AI",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "買いもの",
+        "alias": "買いもの",
+        "score": -10
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "買い物",
+        "alias": "買い物",
+        "score": -10
     },
     {
         "category": "Topic",
