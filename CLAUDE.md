@@ -73,9 +73,26 @@ Keywords are stored in `keyword-tools/rsc/rsc.json` in alphabetical order.
 | `category` | One of: `MachineLearning`, `NaturalLanguageProcessing`, `Security`, `Organization`, `ComputerVision`, `Item`, `Topic`, `Task`, `Other` |
 
 **Steps to add a keyword:**
-1. Find the alphabetical insertion point in `keyword-tools/rsc/rsc.json`
+1. Find the correct insertion point in `keyword-tools/rsc/rsc.json`
 2. Add the entry with proper JSON formatting (trailing comma on previous entry)
 3. Run `cargo test --lib` to verify
+
+**Sorting order:**
+- **English keywords** — Alphabetical order (A-Z, case-insensitive)
+- **Japanese katakana/hiragana** — 五十音順 (あ→ん, ア→ン)
+- **Japanese kanji** — Unicode code point order (NOT reading-based)
+
+Kanji sorting examples (by Unicode code point):
+| Kanji | Code Point | Order |
+|-------|------------|-------|
+| 宇 | U+5B87 | earlier |
+| 家 | U+5BB6 | ↓ |
+| 富 | U+5BCC | ↓ |
+| 対 | U+5BFE | ↓ |
+| 集 | U+96C6 | ↓ |
+| 電 | U+96FB | later |
+
+To find a kanji's code point: `printf '%04X\n' "'漢"` (bash) or search online.
 
 **Category guidelines:**
 - `Topic` — Frameworks, libraries, tools (React, PyTorch, Bevy)

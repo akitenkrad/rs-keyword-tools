@@ -3437,6 +3437,13 @@
         "score": 3
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "IC",
+        "alias": "Integrated Circuit",
+        "score": 3
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "ICL",
@@ -3687,6 +3694,13 @@
         "word": "Intent Recognition",
         "alias": "Intent Detection",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "Integrated Circuit",
+        "alias": "Integrated Circuit",
+        "score": 3
     },
     {
         "category": "Item",
@@ -9261,6 +9275,13 @@
         "score": 5
     },
     {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "ポイント",
+        "alias": "Point",
+        "score": -10
+    },
+    {
         "category": "Security",
         "language": "Japanese",
         "word": "ポリモーフィックマルウェア",
@@ -9462,6 +9483,13 @@
         "word": "ランサムウェア",
         "alias": "Ransomware",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "リサイクル",
+        "alias": "Recycle",
+        "score": -10
     },
     {
         "category": "Organization",
@@ -9714,6 +9742,13 @@
         "word": "宇宙",
         "alias": "宇宙",
         "score": 3
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "家電製品",
+        "alias": "Home Appliances",
+        "score": -10
     },
     {
         "category": "Organization",
@@ -10337,6 +10372,20 @@
         "word": "階層クラスタリング",
         "alias": "Hierarchical Clustering",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "集積回路",
+        "alias": "Integrated Circuit",
+        "score": 3
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "電化製品",
+        "alias": "Electrical Appliances",
+        "score": -10
     },
     {
         "category": "Topic",
