@@ -1,0 +1,68 @@
+**English** | [日本語](architecture.ja.md)
+
+# How matching works
+
+`extract_keywords(text, keywords, language)` tries every entry in the database against the text and returns the ones that match. The `language` argument picks the strategy, not a subset of the database — an English keyword is tested against Japanese text too, and vice versa.
+
+## The English path
+
+Each keyword is compiled into a regular expression, case-insensitively, anchored on word boundaries so a term is not found inside a longer word. Three things happen to the keyword on the way:
+
+- **Metacharacters are escaped.** The `.` in `GPT-5.4` matches a literal dot, so "GPT-5x4" is not a hit.
+- **Spaces and hyphens become an optional separator.** `Cyber Attack` matches "Cyber Attack", "Cyber-Attack", and "CyberAttack" alike. One entry covers all the spellings.
+- **Common suffixes are allowed.** `Transformer` also matches "transformers", "transforming", "transformed", and hyphenated compounds such as "transformer-like".
+
+Boundaries are what stop `GPU` from matching inside "GPUSOROBAN". They are also why a keyword containing a character that never appears at a boundary — a slash, for example — behaves differently from one that does: `JPCERT` does not match "JPCERT/CC", because `/` is not one of the characters allowed to follow a keyword.
+
+You can inspect the pattern for any entry:
+
+```rust
+let pattern = keyword.get_keyword_ptn();
+```
+
+## The Japanese path
+
+Japanese has no spaces, so a regular expression alone would match inside unrelated words. Two checks run instead:
+
+1. A plain substring test against the raw text.
+2. Failing that, the text is tokenised with MeCab and the tokens are joined with spaces, and the keyword's regular expression is tried against that.
+
+The second step is what gives Japanese its word boundaries: `エッジ AI` finds "エッジAI" because tokenisation puts a separator where MeCab sees a word break.
+
+The first step, being a plain substring match, has no boundaries at all. A short term can be found inside a longer one — `理研` inside `管理研究` — which is why short Japanese entries in the bundled database carry low scores.
+
+## The MeCab dictionary
+
+Japanese tokenisation needs a dictionary that is too large to ship inside the crate. The first call fetches it:
+
+1. If `~/.mecab/dic/unidic-cwj-3_1_1+compact-dual/system.dic.zst` is already a file, it is used as-is.
+2. Otherwise a download runs on a dedicated thread with its own async runtime, bounded by a 300-second request timeout, and the caller waits for that thread while a spinner shows the elapsed time.
+3. The archive is unpacked into a per-run staging directory under `~/.mecab/dic/`, then renamed into place.
+4. Staging directories abandoned by killed runs are swept away on a later call, after an hour has passed.
+
+Renaming rather than unpacking straight to the destination is what makes the install atomic: a reader sees either no dictionary or a complete one, never a half-written file that looks finished. Completeness is judged by the dictionary file itself, so a directory left behind by an interrupted run is replaced rather than trusted.
+
+If the download fails, the error carries the HTTP status or the IO error that caused it, and is also written through the `log` crate.
+
+### Concurrency
+
+The install is safe for a single process. Several processes fetching the dictionary at the same time will not corrupt it — each publishes with a rename, and a copy another process completed is kept rather than overwritten — but two processes recovering from the *same* incomplete directory at the same moment can leave the destination briefly absent, and a third process looking in that instant would fail to load it. Closing that gap entirely would need an inter-process lock, which the crate does not take.
+
+## Embedded data
+
+Two things are compiled into the binary: the keyword database (`rsc.json`) and the MeCab user dictionary (`user_dic.csv`), a list of machine-learning and security terms that keeps MeCab from splitting them apart. Neither needs to be present at runtime. Only the system dictionary is fetched.
+
+## Repository layout
+
+```text
+keyword-tools/
+  lib.rs                  embedded data and module declarations
+  rsc/
+    mod.rs                Keyword, Language, Category, load and extract
+    rsc.json              the keyword database
+  mecab/
+    mod.rs                tokeniser, dictionary download and install
+    dic/user_dic.csv      the embedded user dictionary
+```
+
+The crate builds both a Rust library and a C-compatible dynamic library (`crate-type = ["cdylib", "lib"]`).

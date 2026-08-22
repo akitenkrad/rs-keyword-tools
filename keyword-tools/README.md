@@ -1,118 +1,52 @@
+<p align="center"><img src="https://raw.githubusercontent.com/akitenkrad/keywords/main/docs/assets/hero.svg" width="100%"></p>
+
 [![CircleCI](https://dl.circleci.com/status-badge/img/circleci/X1fiE4koKU88Z9sKwWoPAH/D8z2Q2gapEqvFmMEfhA7cE/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/X1fiE4koKU88Z9sKwWoPAH/D8z2Q2gapEqvFmMEfhA7cE/tree/main)
 
-# keywords
+**English** | [日本語](https://github.com/akitenkrad/keywords/blob/main/README.ja.md)
 
-<img src="../LOGO.png" alt="LOGO" width=150, height=150 />
+# keyword-tools
 
-## Get Started
+Scans a piece of text and returns the keywords it contains, each with a score. English is matched by pattern; Japanese is tokenised with MeCab first, so terms are found on word boundaries rather than by naive substring search. The crate ships with a curated database of 1,864 terms covering machine learning, NLP, computer vision, security, and the organisations around them — or you can supply your own.
 
-### for Rust
-
-#### Installation
+## Install
 
 ```bash
 cargo add keyword-tools
 ```
 
-#### Usage
+Requires Rust 1.88 or later. The crate name is `keyword-tools`; the library it exposes is `keywords`.
+
+On its first Japanese tokenisation the crate downloads a MeCab dictionary (about 66 MB) to `~/.mecab/dic/` and caches it there, so that one call needs network access.
+
+## Quick start
 
 ```rust
-use keyword_tools::{extract_keywords, load_keywords, load_keywords_from_rsc, Language};
+use keywords::rsc::{extract_keywords, load_keywords, Language};
+
 let keywords = load_keywords();
-// keywords = load_keywords_from_rsc(PATH_TO_JSON_FILE);
-let text = "After the introduction of Large Language Models (LLMs), there have been substantial improvements in the performance of Natural Language Generation (NLG) tasks, including Text Summarization and Machine Translation.";
+let text = "Large Language Models improved Text Summarization and Machine Translation.";
 
-let extracted_kwds = extract_keywords(text, Language::English);
+let found = extract_keywords(text, keywords, Language::English);
+let total: isize = found.iter().map(|k| k.score).sum();
+
+println!("{} keywords, total score {}", found.len(), total);
 ```
 
-### for Python
-
-#### Installation
-
-```bash
-pip install git+ssh://git@github.com/akitenkrad/keywords.git
-```
-
-#### Usage
-
-- get keywords
-
-    ```python
-    from keywords import Keyword
-    keywords: list[Keyword] = Keyword.load_keywords()
-    ```
-
-- extract keywords from texts
-
-    ```python
-    from keywords import Keyword, extract_keywords
-    keywords: list[Keyword] = Keyword.load_keywords()
-    extracted_kws = extract_keywords(text, keywords, remove_stopwords=True)
-    ```
-
-- calculate metrics
-  - specialization factor
-
-    ```python
-    from keywords.metrics import SpecializationFactor
-    factors = SpecializationFactor.calculate(texts)
-    ```
-
-## Use your keywords
-
-If you want to use your own keywords, just create your a JSON file according to the following instructions:
-
-```json
-[
-  {
-    "category": "Topic",
-    "language": "English",
-    "word": "Edge AI",
-    "alias": "Edge AI",
-    "score": 10
-  },
-]
-```
-
-Then, load the keywords.
+Japanese works the same way, with `Language::Japanese`:
 
 ```rust
-let kws = load_keywords_from_rsc("PATH_TO_YOUR JSON_FILE")
+use keywords::rsc::{extract_keywords, load_keywords, Language};
+
+let text = "生成AIの活用が進む一方、プロンプトインジェクションへの対策が課題となっている。";
+let found = extract_keywords(text, load_keywords(), Language::Japanese);
 ```
 
-The JSON file defines a collection of topic entries used by the crate. Each entry is an object with the following fields:
+## Documentation
 
-### category
+- [Library API](https://github.com/akitenkrad/keywords/blob/main/docs/library.md) — types, functions, and the MeCab tokeniser
+- [Keyword database](https://github.com/akitenkrad/keywords/blob/main/docs/keywords.md) — the JSON format, the score scale, and how to use your own file
+- [How matching works](https://github.com/akitenkrad/keywords/blob/main/docs/architecture.md) — the English and Japanese paths, and how the dictionary is fetched and cached
 
-Specifies the category of the entry.  
-Available options:
+## License
 
-- Topic
-- Security
-- ComputerVision
-- Organization
-- MachineLearning
-- Item
-- NaturalLanguageProcessing
-
-### Language
-
-Indicates the language of the entry.  
-Available options:
-
-- Japanese
-- English
-
-### word
-
-The main term or keyword for the topic.
-
-### alias
-
-An alternative name or synonym for the word.
-
-### score
-
-A numerical value representing the importance or relevance of the topic.
-Available options:
-Any integer or floating-point number (e.g., 1, 10). Higher values may indicate greater importance.
+MIT. See [LICENSE](https://github.com/akitenkrad/keywords/blob/main/LICENSE).
