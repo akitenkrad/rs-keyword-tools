@@ -12,6 +12,7 @@ use vibrato::{Dictionary, Tokenizer};
 #[cfg(test)]
 mod tests;
 
+/// One token produced by [`mecab_tokenize`].
 #[derive(Debug, Clone)]
 pub struct MeCabToken {
     pub surface: String,
@@ -321,6 +322,15 @@ fn get_tokenizer() -> Tokenizer {
         .max_grouping_len(24);
 }
 
+/// Tokenise Japanese text with MeCab.
+///
+/// The first call initialises the tokeniser, downloading the dictionary to
+/// `~/.mecab/dic/` if it is not already cached. Later calls reuse it, serialised behind a
+/// mutex.
+///
+/// # Panics
+///
+/// If the dictionary cannot be downloaded or read.
 pub fn mecab_tokenize(text: &str) -> Vec<MeCabToken> {
     let mut tokens: Vec<MeCabToken> = Vec::new();
     MECAB_WORKER.lock().unwrap().reset_sentence(text);
@@ -338,6 +348,11 @@ pub fn mecab_tokenize(text: &str) -> Vec<MeCabToken> {
     return tokens;
 }
 
+/// Append a word to the MeCab user dictionary CSV.
+///
+/// Writes to the relative path `src/mecab/dic/user_dic.csv`, so it only has an effect when
+/// the process runs from a checkout laid out that way. The dictionary is embedded at
+/// compile time, so an addition takes effect on the next build.
 pub fn add_word_to_user_dic(word: &str) {
     let mut f = csv::Reader::from_reader(std::io::Cursor::new(MECAB_USER_DIC));
     let lines = f

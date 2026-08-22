@@ -7,12 +7,15 @@ use serde_json;
 #[cfg(test)]
 mod tests;
 
+/// Which language a keyword belongs to, and which matching strategy
+/// [`extract_keywords`] should use.
 #[derive(PartialEq, Debug, Serialize, Deserialize, Clone)]
 pub enum Language {
     English,
     Japanese,
 }
 
+/// The subject area a keyword belongs to. Metadata only -- matching ignores it.
 #[derive(PartialEq, Debug, Serialize, Deserialize, Clone)]
 pub enum Category {
     MachineLearning,
@@ -26,6 +29,7 @@ pub enum Category {
     Other,
 }
 
+/// One entry of the keyword database.
 #[derive(PartialEq, Debug, Serialize, Deserialize, Clone)]
 pub struct Keyword {
     pub word: String,
@@ -36,6 +40,7 @@ pub struct Keyword {
 }
 
 impl Keyword {
+    /// The regular expression this keyword is matched with.
     pub fn get_keyword_ptn(&self) -> String {
         // _keyword = self.word.lower().replace("-", r"(\-|\s)*").replace(" ", r"(\s|\-)*")
         // return re.compile(
@@ -60,15 +65,30 @@ impl Keyword {
     }
 }
 
+/// Load the keyword database embedded in the crate.
+///
+/// # Panics
+///
+/// If the embedded JSON cannot be parsed.
 pub fn load_keywords() -> Vec<Keyword> {
     return serde_json::from_slice(SRC_JSON).expect("Unable to parse json");
 }
 
+/// Load a keyword database from a JSON file in the same format as the bundled one.
+///
+/// # Panics
+///
+/// If the file cannot be read or its JSON cannot be parsed.
 pub fn load_keywords_from_rsc(rsc: &str) -> Vec<Keyword> {
     let src_json = std::fs::read_to_string(rsc).expect("Unable to read file");
     return serde_json::from_str(&src_json).expect("Unable to parse json");
 }
 
+/// Return every keyword whose pattern matches `text`, in database order.
+///
+/// `lang` selects the matching strategy rather than filtering `keywords`: every entry is
+/// tried in whichever mode is given. Overlapping entries each report a hit, so sum the
+/// scores instead of assuming one hit per concept.
 pub fn extract_keywords(text: &str, keywords: Vec<Keyword>, lang: Language) -> Vec<Keyword> {
     let mut extracted_keywords: Vec<Keyword> = Vec::new();
 
