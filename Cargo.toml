@@ -3,13 +3,17 @@ resolver = "2"
 members = ["keyword-tools"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.88"
 authors = ["akitenkrad"]
-description = "Rust tools for keyword extraction and similarity search"
-repository = "https://github.com/akitenkrad/keywords.git"
+description = "Keyword extraction for English and Japanese text, with a bundled scored keyword database"
+repository = "https://github.com/akitenkrad/rs-keyword-tools"
+homepage = "https://github.com/akitenkrad/rs-keyword-tools"
+documentation = "https://docs.rs/keyword-tools"
 license = "MIT"
+keywords = ["keyword", "nlp", "japanese", "mecab", "text-mining"]
+categories = ["text-processing", "internationalization"]
 
 [workspace.dependencies]
 async-once-cell = "0.5.4"
