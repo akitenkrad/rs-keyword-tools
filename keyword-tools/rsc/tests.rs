@@ -44,6 +44,35 @@ fn test_keyword_get_keyword_ptn() {
 }
 
 #[test]
+fn test_keyword_ptn_escapes_metacharacters() {
+    let keyword = Keyword {
+        word: "GPT-5.4".to_string(),
+        alias: "GPT-5.4".to_string(),
+        score: 10,
+        language: Language::English,
+        category: Category::MachineLearning,
+    };
+    let re = Regex::new(&keyword.get_keyword_ptn()).unwrap();
+    assert!(re.is_match("we tested GPT-5.4 here"));
+    // the `.` must be literal, not a wildcard
+    assert!(!re.is_match("we tested GPT-5x4 here"));
+    assert!(!re.is_match("we tested GPT-5,4 here"));
+
+    // separators stay flexible: `-` and ` ` both collapse to an optional separator
+    let keyword = Keyword {
+        word: "Cyber Attack".to_string(),
+        alias: "Cyber Attack".to_string(),
+        score: 1,
+        language: Language::English,
+        category: Category::Security,
+    };
+    let re = Regex::new(&keyword.get_keyword_ptn()).unwrap();
+    assert!(re.is_match("a CyberAttack happened"));
+    assert!(re.is_match("a Cyber-Attack happened"));
+    assert!(re.is_match("a Cyber Attack happened"));
+}
+
+#[test]
 fn test_extract_keywords_english() {
     let text = "This is a Transformer model.";
     let keywords = load_keywords();

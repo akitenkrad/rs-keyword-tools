@@ -14,6 +14,20 @@
         "score": -2
     },
     {
+        "category": "Item",
+        "language": "English",
+        "word": "2nm",
+        "alias": "2nm",
+        "score": 3
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "2ナノ",
+        "alias": "2ナノ",
+        "score": 3
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "3D Print",
@@ -126,6 +140,13 @@
         "score": 3
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "ABEJA",
+        "alias": "ABEJA",
+        "score": 3
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Abstractive Conversation Summarization",
@@ -184,6 +205,13 @@
     {
         "category": "MachineLearning",
         "language": "English",
+        "word": "Activation Steering",
+        "alias": "Activation Steering",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
         "word": "Active Learning",
         "alias": "Active Learning",
         "score": 10
@@ -201,6 +229,13 @@
         "word": "Adobe",
         "alias": "Adobe",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Advanced Persistent Threat",
+        "alias": "Advanced Persistent Threat",
+        "score": 8
     },
     {
         "category": "Security",
@@ -259,6 +294,20 @@
         "score": 9
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Agent Hijacking",
+        "alias": "Agent Hijacking",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Agent Orchestration",
+        "alias": "Agent Orchestration",
+        "score": 8
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Agent-to-Agent",
@@ -282,9 +331,37 @@
     {
         "category": "MachineLearning",
         "language": "English",
+        "word": "Agentic Coding",
+        "alias": "Agentic Coding",
+        "score": 8
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "Agentic Commerce",
+        "alias": "Agentic Commerce",
+        "score": 5
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Agentic RAG",
+        "alias": "Agentic RAG",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
         "word": "Agentic Workflow",
         "alias": "Agentic Workflow",
         "score": 5
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "AGI",
+        "alias": "AGI",
+        "score": 1
     },
     {
         "category": "Topic",
@@ -315,6 +392,13 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "AI BOM",
+        "alias": "AI BOM",
+        "score": 5
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "AI Coding",
@@ -343,6 +427,13 @@
         "score": 10
     },
     {
+        "category": "Item",
+        "language": "English",
+        "word": "AI PC",
+        "alias": "AI PC",
+        "score": 0
+    },
+    {
         "category": "Security",
         "language": "English",
         "word": "AI Red Teaming",
@@ -364,6 +455,13 @@
         "score": 10
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "AI Scientist",
+        "alias": "AI Scientist",
+        "score": 7
+    },
+    {
         "category": "Security",
         "language": "English",
         "word": "AI Security",
@@ -376,6 +474,20 @@
         "word": "AI Superfactory",
         "alias": "AI Superfactory",
         "score": 7
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "AI Supply Chain",
+        "alias": "AI Supply Chain",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "AI TRiSM",
+        "alias": "AI TRiSM",
+        "score": 5
     },
     {
         "category": "Security",
@@ -404,6 +516,13 @@
         "word": "AI-Powered Attack",
         "alias": "AI-Powered Attack",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "AIOps",
+        "alias": "AIOps",
+        "score": 5
     },
     {
         "category": "Security",
@@ -455,6 +574,13 @@
         "score": 10
     },
     {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "AIデータセンター",
+        "alias": "AIデータセンター",
+        "score": 5
+    },
+    {
         "category": "Security",
         "language": "Japanese",
         "word": "AIレッドチーミング",
@@ -483,16 +609,23 @@
         "score": 6
     },
     {
-        "category": "Topic",
+        "category": "Security",
         "language": "English",
-        "word": "Alder Lake",
-        "alias": "AlderLake",
-        "score": 3
+        "word": "Akira",
+        "alias": "Akira",
+        "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Akira Ransomware",
+        "alias": "Akira Ransomware",
+        "score": 8
     },
     {
         "category": "Topic",
         "language": "English",
-        "word": "AlderLake",
+        "word": "Alder Lake",
         "alias": "AlderLake",
         "score": 10
     },
@@ -518,11 +651,32 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "ALPHV",
+        "alias": "ALPHV",
+        "score": 5
+    },
+    {
         "category": "Organization",
         "language": "English",
         "word": "Amazon",
         "alias": "Amazon",
         "score": -4
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Amazon Nova",
+        "alias": "Amazon Nova",
+        "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "Amazonセール",
+        "alias": "Amazonセール",
+        "score": -9
     },
     {
         "category": "Item",
@@ -609,11 +763,32 @@
         "score": 7
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "APT",
+        "alias": "APT",
+        "score": 1
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "AR",
         "alias": "Augmented Reality (AR)",
         "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "ARC-AGI",
+        "alias": "ARC-AGI",
+        "score": 7
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "ASML",
+        "alias": "ASML",
+        "score": 3
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -642,6 +817,13 @@
         "word": "ASUS",
         "alias": "ASUS",
         "score": -1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Attack Surface Management",
+        "alias": "Attack Surface Management",
+        "score": 5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -758,6 +940,13 @@
     {
         "category": "Security",
         "language": "English",
+        "word": "Backdoor Attack",
+        "alias": "Backdoor Attack",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
         "word": "Bad Rabbit",
         "alias": "Bad Rabbit",
         "score": 10
@@ -814,6 +1003,13 @@
     {
         "category": "Security",
         "language": "English",
+        "word": "Beaconing",
+        "alias": "Beaconing",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
         "word": "BEC",
         "alias": "Business Email Compromise",
         "score": 10
@@ -824,6 +1020,13 @@
         "word": "Benchmark",
         "alias": "Benchmarking",
         "score": 0
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Benchmark Contamination",
+        "alias": "Benchmark Contamination",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -903,11 +1106,32 @@
         "score": 5
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "Black Friday",
+        "alias": "Black Friday",
+        "score": -8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "BlackCat",
+        "alias": "BlackCat",
+        "score": 5
+    },
+    {
         "category": "Security",
         "language": "English",
         "word": "BlackSuit",
         "alias": "BlackSuit",
         "score": 8
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "Blackwell",
+        "alias": "Blackwell",
+        "score": 3
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -987,6 +1211,13 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Broadcom",
+        "alias": "Broadcom",
+        "score": 3
+    },
+    {
         "category": "Security",
         "language": "English",
         "word": "Brute-Force Attack",
@@ -999,6 +1230,13 @@
         "word": "BTC",
         "alias": "Bitcoin",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Bug Bounty",
+        "alias": "Bug Bounty",
+        "score": 5
     },
     {
         "category": "Security",
@@ -1027,6 +1265,13 @@
         "word": "Caption",
         "alias": "Caption",
         "score": 1
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Catastrophic Forgetting",
+        "alias": "Catastrophic Forgetting",
+        "score": 8
     },
     {
         "category": "ComputerVision",
@@ -1071,10 +1316,24 @@
         "score": 0
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Cerebras",
+        "alias": "Cerebras",
+        "score": 3
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Chain-of-thought",
         "alias": "Chain-of-thought",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Chain-of-Thought Monitoring",
+        "alias": "Chain-of-Thought Monitoring",
         "score": 10
     },
     {
@@ -1101,6 +1360,13 @@
     {
         "category": "NaturalLanguageProcessing",
         "language": "English",
+        "word": "Chatbot Arena",
+        "alias": "Chatbot Arena",
+        "score": 5
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
         "word": "ChatGPT",
         "alias": "ChatGPT",
         "score": 8
@@ -1113,11 +1379,39 @@
         "score": 0
     },
     {
+        "category": "Item",
+        "language": "English",
+        "word": "Chiplet",
+        "alias": "Chiplet",
+        "score": 5
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Chunking",
+        "alias": "Chunking",
+        "score": 5
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "CISA",
+        "alias": "CISA",
+        "score": 5
+    },
+    {
         "category": "Organization",
         "language": "English",
         "word": "Cisco",
         "alias": "Cisco",
         "score": 3
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Cl0p",
+        "alias": "Cl0p",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -1169,11 +1463,25 @@
         "score": 10
     },
     {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Claude 5",
+        "alias": "Claude 5",
+        "score": 10
+    },
+    {
         "category": "Item",
         "language": "English",
         "word": "Claude Code",
         "alias": "Claude Code",
         "score": 9
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Claude Fable 5",
+        "alias": "Claude Fable 5",
+        "score": 10
     },
     {
         "category": "MachineLearning",
@@ -1192,8 +1500,22 @@
     {
         "category": "MachineLearning",
         "language": "English",
+        "word": "Claude Opus 5",
+        "alias": "Claude Opus 5",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
         "word": "Claude Sonnet 4.5",
         "alias": "Claude Sonnet 4.5",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Claude Sonnet 5",
+        "alias": "Claude Sonnet 5",
         "score": 10
     },
     {
@@ -1202,6 +1524,13 @@
         "word": "Climate Change",
         "alias": "Climate Change",
         "score": -2
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "Cline",
+        "alias": "Cline",
+        "score": 3
     },
     {
         "category": "Organization",
@@ -1233,13 +1562,6 @@
     },
     {
         "category": "MachineLearning",
-        "language": "English",
-        "word": "CNN",
-        "alias": "Convolutional Neural Network",
-        "score": 2
-    },
-    {
-        "category": "ComputerVision",
         "language": "English",
         "word": "CNN",
         "alias": "Convolutional Neural Network",
@@ -1283,9 +1605,23 @@
     {
         "category": "NaturalLanguageProcessing",
         "language": "English",
+        "word": "ColBERT",
+        "alias": "ColBERT",
+        "score": 5
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
         "word": "Combinatory Categorical Grammar",
         "alias": "Combinatory Categorical Grammar",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Command and Control",
+        "alias": "Command and Control",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -1379,6 +1715,20 @@
         "score": -2
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Confidential Computing",
+        "alias": "Confidential Computing",
+        "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Confused Deputy",
+        "alias": "Confused Deputy",
+        "score": 5
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "Connected Car",
@@ -1423,6 +1773,13 @@
     {
         "category": "NaturalLanguageProcessing",
         "language": "English",
+        "word": "Context Engineering",
+        "alias": "Context Engineering",
+        "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
         "word": "Contextual Embedding",
         "alias": "Contextual Embedding",
         "score": 10
@@ -1459,13 +1816,6 @@
         "category": "MachineLearning",
         "language": "English",
         "word": "Continuous Time",
-        "alias": "Continuous Time",
-        "score": 5
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
-        "word": "Continuous-Time",
         "alias": "Continuous Time",
         "score": 5
     },
@@ -1519,13 +1869,6 @@
         "score": 10
     },
     {
-        "category": "ComputerVision",
-        "language": "English",
-        "word": "Convolutional Neural Network",
-        "alias": "Convolutional Neural Network",
-        "score": 5
-    },
-    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Copilot",
@@ -1540,11 +1883,11 @@
         "score": 10
     },
     {
-        "category": "NaturalLanguageProcessing",
+        "category": "Organization",
         "language": "English",
-        "word": "Coreference Resolution",
-        "alias": "Coreference Resolution",
-        "score": 10
+        "word": "CoreWeave",
+        "alias": "CoreWeave",
+        "score": 3
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -1601,6 +1944,20 @@
         "word": "Counterfactual Text Generation",
         "alias": "Counterfactual Text Generation",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "Coupon",
+        "alias": "Coupon",
+        "score": -7
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "CoWoS",
+        "alias": "CoWoS",
+        "score": 3
     },
     {
         "category": "Topic",
@@ -1694,6 +2051,13 @@
         "score": 10
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "CUDA",
+        "alias": "CUDA",
+        "score": 3
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Curriculum Learning",
@@ -1724,6 +2088,13 @@
     {
         "category": "Security",
         "language": "English",
+        "word": "CVSS",
+        "alias": "CVSS",
+        "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "English",
         "word": "Cyber Attack",
         "alias": "Cyber Attack",
         "score": 1
@@ -1734,13 +2105,6 @@
         "word": "Cyber Security",
         "alias": "Cyber Security",
         "score": 10
-    },
-    {
-        "category": "Security",
-        "language": "English",
-        "word": "CyberAttack",
-        "alias": "Cyber Attack",
-        "score": 1
     },
     {
         "category": "Topic",
@@ -1820,6 +2184,13 @@
         "score": -2
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Databricks",
+        "alias": "Databricks",
+        "score": 3
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Dataset",
@@ -1838,6 +2209,20 @@
         "language": "English",
         "word": "Debiasing",
         "alias": "Debiasing",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Deception Technology",
+        "alias": "Deception Technology",
+        "score": 5
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Deceptive Alignment",
+        "alias": "Deceptive Alignment",
         "score": 10
     },
     {
@@ -1918,6 +2303,13 @@
         "score": 10
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "DeepSeek-V4",
+        "alias": "DeepSeek-V4",
+        "score": 10
+    },
+    {
         "category": "ComputerVision",
         "language": "English",
         "word": "Dehazing",
@@ -1965,6 +2357,13 @@
         "word": "Detoxification",
         "alias": "Detoxification",
         "score": 10
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "Devin",
+        "alias": "Devin",
+        "score": 5
     },
     {
         "category": "Topic",
@@ -2037,6 +2436,13 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Digital Forensics",
+        "alias": "Digital Forensics",
+        "score": 8
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "Digital Human",
@@ -2065,6 +2471,13 @@
         "score": 10
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "Discount",
+        "alias": "Discount",
+        "score": -6
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Discourse",
@@ -2075,13 +2488,6 @@
         "category": "MachineLearning",
         "language": "English",
         "word": "Discrete Time",
-        "alias": "Discrete Time",
-        "score": 5
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
-        "word": "Discrete-Time",
         "alias": "Discrete Time",
         "score": 5
     },
@@ -2116,13 +2522,6 @@
     {
         "category": "MachineLearning",
         "language": "English",
-        "word": "Distribution-Shift",
-        "alias": "Distribution Shift",
-        "score": 5
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
         "word": "Distributional Reinforcement Learning",
         "alias": "Distributional Reinforcement Learning",
         "score": 10
@@ -2146,6 +2545,20 @@
         "language": "English",
         "word": "DNS Spoofing",
         "alias": "DNS Spoofing",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "DNS Tunneling",
+        "alias": "DNS Tunneling",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "DNSトンネリング",
+        "alias": "DNSトンネリング",
         "score": 10
     },
     {
@@ -2226,6 +2639,13 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Double Extortion",
+        "alias": "Double Extortion",
+        "score": 8
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Downstream Task",
@@ -2283,6 +2703,13 @@
     },
     {
         "category": "Topic",
+        "language": "English",
+        "word": "eBPF",
+        "alias": "eBPF",
+        "score": 5
+    },
+    {
+        "category": "Topic",
         "language": "Japanese",
         "word": "EC",
         "alias": "EC",
@@ -2292,13 +2719,6 @@
         "category": "MachineLearning",
         "language": "English",
         "word": "Echo Chamber",
-        "alias": "Echo-Chamber",
-        "score": 10
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
-        "word": "Echo-Chamber",
         "alias": "Echo-Chamber",
         "score": 10
     },
@@ -2338,6 +2758,13 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "EDR",
+        "alias": "EDR",
+        "score": 8
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "EdTech",
@@ -2359,6 +2786,13 @@
         "score": 1
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "ELYZA",
+        "alias": "ELYZA",
+        "score": 5
+    },
+    {
         "category": "Security",
         "language": "English",
         "word": "Email Scams",
@@ -2366,11 +2800,11 @@
         "score": 10
     },
     {
-        "category": "MachineLearning",
+        "category": "NaturalLanguageProcessing",
         "language": "English",
-        "word": "Embedding Space",
-        "alias": "Latent Space",
-        "score": 1
+        "word": "Embedding Model",
+        "alias": "Embedding Model",
+        "score": 7
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -2378,6 +2812,20 @@
         "word": "Embedding Space",
         "alias": "Embedding Space",
         "score": 1
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Embodied AI",
+        "alias": "Embodied AI",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Emergent Ability",
+        "alias": "Emergent Ability",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -2487,6 +2935,20 @@
     {
         "category": "Topic",
         "language": "English",
+        "word": "EU AI Act",
+        "alias": "EU AI Act",
+        "score": 8
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "EU AI法",
+        "alias": "EU AI法",
+        "score": 8
+    },
+    {
+        "category": "Topic",
+        "language": "English",
         "word": "EV",
         "alias": "Electoric Vehicle",
         "score": 0
@@ -2520,6 +2982,13 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Excessive Agency",
+        "alias": "Excessive Agency",
+        "score": 8
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Explainability",
@@ -2546,6 +3015,13 @@
         "word": "Explicit",
         "alias": "Explicit",
         "score": 1
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Extended Thinking",
+        "alias": "Extended Thinking",
+        "score": 5
     },
     {
         "category": "MachineLearning",
@@ -2695,11 +3171,25 @@
         "score": 10
     },
     {
+        "category": "Item",
+        "language": "English",
+        "word": "Feynman",
+        "alias": "Feynman",
+        "score": 3
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "FFN",
         "alias": "Feed Foward Network",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "FIDO2",
+        "alias": "FIDO2",
+        "score": 5
     },
     {
         "category": "Organization",
@@ -2742,6 +3232,13 @@
         "word": "Fireworks AI",
         "alias": "Fireworks AI",
         "score": 5
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Flash Attention",
+        "alias": "Flash Attention",
+        "score": 8
     },
     {
         "category": "Item",
@@ -2798,6 +3295,13 @@
         "word": "French",
         "alias": "French",
         "score": -1
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Frontier Model",
+        "alias": "Frontier Model",
+        "score": 7
     },
     {
         "category": "Organization",
@@ -2905,6 +3409,27 @@
         "score": 10
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Gemini 3.5",
+        "alias": "Gemini 3.5",
+        "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Gemini 3.6",
+        "alias": "Gemini 3.6",
+        "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Gemini 3.7",
+        "alias": "Gemini 3.7",
+        "score": 10
+    },
+    {
         "category": "Item",
         "language": "English",
         "word": "Gemini Code Assist",
@@ -2924,13 +3449,6 @@
         "word": "Gen AI",
         "alias": "Generative AI",
         "score": 10
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
-        "word": "GenAI",
-        "alias": "Generative AI",
-        "score": 7
     },
     {
         "category": "MachineLearning",
@@ -2970,6 +3488,13 @@
     {
         "category": "MachineLearning",
         "language": "English",
+        "word": "Genie 3",
+        "alias": "Genie 3",
+        "score": 5
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
         "word": "Geometry",
         "alias": "Geometry",
         "score": 5
@@ -2994,6 +3519,20 @@
         "word": "github.com",
         "alias": "github.com",
         "score": -1
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "Giveaway",
+        "alias": "Giveaway",
+        "score": -6
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "GLM-5",
+        "alias": "GLM-5",
+        "score": 8
     },
     {
         "category": "Topic",
@@ -3029,6 +3568,13 @@
         "word": "Google DeepMind",
         "alias": "Google DeepMind",
         "score": 2
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "GPQA",
+        "alias": "GPQA",
+        "score": 5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -3080,13 +3626,6 @@
         "score": 8
     },
     {
-        "category": "Item",
-        "language": "English",
-        "word": "GPT-4o",
-        "alias": "GPT-4o",
-        "score": 8
-    },
-    {
         "category": "MachineLearning",
         "language": "English",
         "word": "GPT-5",
@@ -3108,11 +3647,25 @@
         "score": 5
     },
     {
-        "category": "NaturalLanguageProcessing",
+        "category": "MachineLearning",
         "language": "English",
-        "word": "GPT-5.2",
-        "alias": "GPT",
-        "score": 5
+        "word": "GPT-5.3",
+        "alias": "GPT-5.3",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "GPT-5.4",
+        "alias": "GPT-5.4",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "GPT-5.6",
+        "alias": "GPT-5.6",
+        "score": 10
     },
     {
         "category": "Topic",
@@ -3220,6 +3773,13 @@
         "score": 10
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "GraphRAG",
+        "alias": "GraphRAG",
+        "score": 10
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "GraphSAGE",
@@ -3297,11 +3857,32 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Harvest Now Decrypt Later",
+        "alias": "Harvest Now Decrypt Later",
+        "score": 5
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Hate Speech Detection",
         "alias": "Hate Speech Detection",
         "score": 10
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "HBM",
+        "alias": "HBM",
+        "score": 5
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "HBM4",
+        "alias": "HBM4",
+        "score": 5
     },
     {
         "category": "MachineLearning",
@@ -3332,6 +3913,13 @@
         "score": 10
     },
     {
+        "category": "Item",
+        "language": "English",
+        "word": "High Bandwidth Memory",
+        "alias": "High Bandwidth Memory",
+        "score": 5
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "High-Resource",
@@ -3353,6 +3941,13 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Hitachi",
+        "alias": "Hitachi",
+        "score": 3
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Homogeneous",
@@ -3365,6 +3960,20 @@
         "word": "Homogeneous Graph",
         "alias": "Homogeneous Graph",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Homomorphic Encryption",
+        "alias": "Homomorphic Encryption",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Honeypot",
+        "alias": "Honeypot",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -3402,13 +4011,6 @@
         "score": 5
     },
     {
-        "category": "Topic",
-        "language": "English",
-        "word": "HuggingFace",
-        "alias": "HuggingFace",
-        "score": 3
-    },
-    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Human Intervention",
@@ -3423,11 +4025,32 @@
         "score": 6
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "HumanEval",
+        "alias": "HumanEval",
+        "score": 5
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Humanity's Last Exam",
+        "alias": "Humanity's Last Exam",
+        "score": 5
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "Humanoid Robot",
         "alias": "Humanoid Robot",
         "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Hybrid Search",
+        "alias": "Hybrid Search",
+        "score": 5
     },
     {
         "category": "Topic",
@@ -3591,11 +4214,25 @@
         "score": 1
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Incident Response",
+        "alias": "Incident Response",
+        "score": 8
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Indian",
         "alias": "Indian",
         "score": -2
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Indirect Prompt Injection",
+        "alias": "Indirect Prompt Injection",
+        "score": 10
     },
     {
         "category": "MachineLearning",
@@ -3631,6 +4268,20 @@
         "word": "Information Retrieval",
         "alias": "Information Retrieval",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Infostealer",
+        "alias": "Infostealer",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Initial Access Broker",
+        "alias": "Initial Access Broker",
+        "score": 8
     },
     {
         "category": "Topic",
@@ -3703,6 +4354,13 @@
         "score": 3
     },
     {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Interpretability",
+        "alias": "Interpretability",
+        "score": 8
+    },
+    {
         "category": "Item",
         "language": "English",
         "word": "iOS",
@@ -3715,6 +4373,20 @@
         "word": "IoT Attack",
         "alias": "IoT Attack",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "IOWN",
+        "alias": "IOWN",
+        "score": 5
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "IPA",
+        "alias": "IPA",
+        "score": 1
     },
     {
         "category": "Item",
@@ -3743,6 +4415,13 @@
         "word": "IQA",
         "alias": "Image Quality Assessment",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "ISO/IEC 42001",
+        "alias": "ISO/IEC 42001",
+        "score": 5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -3799,6 +4478,20 @@
         "word": "Journal Impact Factor",
         "alias": "Journal Impact Factor",
         "score": 10
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "JPCERT",
+        "alias": "JPCERT",
+        "score": 8
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "JPCERT/CC",
+        "alias": "JPCERT/CC",
+        "score": 8
     },
     {
         "category": "Organization",
@@ -3913,6 +4606,34 @@
         "score": 5
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Kimi",
+        "alias": "Kimi",
+        "score": 1
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Kimi K2",
+        "alias": "Kimi K2",
+        "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Kimi K3",
+        "alias": "Kimi K3",
+        "score": 10
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "Kioxia",
+        "alias": "Kioxia",
+        "score": 3
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "KKT",
@@ -3985,13 +4706,6 @@
     {
         "category": "NaturalLanguageProcessing",
         "language": "English",
-        "word": "Knowledge Graph",
-        "alias": "Knowledge Graph",
-        "score": 1
-    },
-    {
-        "category": "NaturalLanguageProcessing",
-        "language": "English",
         "word": "Knowledge Graph Completion",
         "alias": "Knowledge Graph Completion",
         "score": 10
@@ -4001,6 +4715,13 @@
         "language": "English",
         "word": "Knowledge Transfer",
         "alias": "Knowledge Transfer",
+        "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Known Exploited Vulnerabilities",
+        "alias": "Known Exploited Vulnerabilities",
         "score": 5
     },
     {
@@ -4015,6 +4736,20 @@
         "language": "English",
         "word": "KTO",
         "alias": "Kahneman-Tversky Optimization",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "KV Cache",
+        "alias": "KV Cache",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "KVキャッシュ",
+        "alias": "KVキャッシュ",
         "score": 8
     },
     {
@@ -4088,11 +4823,25 @@
         "score": 6
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Late Interaction",
+        "alias": "Late Interaction",
+        "score": 5
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Latent Space",
         "alias": "Latent Space",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Lateral Movement",
+        "alias": "Lateral Movement",
+        "score": 10
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -4107,6 +4856,20 @@
         "word": "Layer-wise",
         "alias": "Layer-wise",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Lazarus",
+        "alias": "Lazarus",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Leak Site",
+        "alias": "Leak Site",
+        "score": 5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -4165,6 +4928,20 @@
         "score": 2
     },
     {
+        "category": "Item",
+        "language": "English",
+        "word": "Liquid Cooling",
+        "alias": "Liquid Cooling",
+        "score": 3
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Living off the Land",
+        "alias": "Living off the Land",
+        "score": 8
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "LLaMA",
@@ -4209,9 +4986,30 @@
     {
         "category": "NaturalLanguageProcessing",
         "language": "English",
+        "word": "LLM-as-a-Judge",
+        "alias": "LLM-as-a-Judge",
+        "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "LLMOps",
+        "alias": "LLMOps",
+        "score": 7
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
         "word": "LM",
         "alias": "Language Model",
         "score": -1
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "LMArena",
+        "alias": "LMArena",
+        "score": 5
     },
     {
         "category": "MachineLearning",
@@ -4219,6 +5017,20 @@
         "word": "Localization",
         "alias": "Localization",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "LockBit",
+        "alias": "LockBit",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Log4Shell",
+        "alias": "Log4Shell",
+        "score": 5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -4265,13 +5077,6 @@
     {
         "category": "NaturalLanguageProcessing",
         "language": "English",
-        "word": "Long Short-Term Memory",
-        "alias": "LSTM",
-        "score": 10
-    },
-    {
-        "category": "NaturalLanguageProcessing",
-        "language": "English",
         "word": "Long Text",
         "alias": "Long Document",
         "score": 1
@@ -4296,6 +5101,13 @@
         "word": "Long-form Question Answering",
         "alias": "Long-form Question Answering",
         "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Long-horizon Task",
+        "alias": "Long-horizon Task",
+        "score": 7
     },
     {
         "category": "MachineLearning",
@@ -4375,11 +5187,25 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Malware Analysis",
+        "alias": "Malware Analysis",
+        "score": 10
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Mamba",
         "alias": "Mamba",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Managed Detection and Response",
+        "alias": "Managed Detection and Response",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -4431,13 +5257,6 @@
         "score": 10
     },
     {
-        "category": "NaturalLanguageProcessing",
-        "language": "English",
-        "word": "Massive Multitask Language Understanding",
-        "alias": "Massive Multitask Language Understanding (MMLU)",
-        "score": 10
-    },
-    {
         "category": "Topic",
         "language": "English",
         "word": "Mastodon",
@@ -4466,10 +5285,31 @@
         "score": 7
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "MCP Server",
+        "alias": "MCP Server",
+        "score": 7
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "MDPs",
         "alias": "Markov Decision Process",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "MDR",
+        "alias": "MDR",
+        "score": 1
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Mechanistic Interpretability",
+        "alias": "Mechanistic Interpretability",
         "score": 10
     },
     {
@@ -4578,6 +5418,13 @@
         "score": 3
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "MiniMax",
+        "alias": "MiniMax",
+        "score": 5
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Minimization",
@@ -4620,6 +5467,20 @@
         "score": 5
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "MITRE ATLAS",
+        "alias": "MITRE ATLAS",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "MITRE ATT&CK",
+        "alias": "MITRE ATT&CK",
+        "score": 10
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Mixed Reality",
@@ -4641,6 +5502,13 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "ML-KEM",
+        "alias": "ML-KEM",
+        "score": 5
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "MLDP",
@@ -4660,6 +5528,13 @@
         "word": "MLM",
         "alias": "Masked Language Model",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "MLOps",
+        "alias": "MLOps",
+        "score": 5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -4692,6 +5567,13 @@
     {
         "category": "MachineLearning",
         "language": "English",
+        "word": "Model Collapse",
+        "alias": "Model Collapse",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
         "word": "Model Compression",
         "alias": "Model Compression",
         "score": 10
@@ -4718,6 +5600,27 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Model Inversion",
+        "alias": "Model Inversion",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Model Inversion Attack",
+        "alias": "Model Inversion Attack",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Model Merging",
+        "alias": "Model Merging",
+        "score": 7
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Model Pruning",
@@ -4730,6 +5633,13 @@
         "word": "Model Quantization",
         "alias": "Model Quantization",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "Model Welfare",
+        "alias": "Model Welfare",
+        "score": 5
     },
     {
         "category": "ComputerVision",
@@ -4751,6 +5661,13 @@
         "word": "Monolingual",
         "alias": "Monolingual",
         "score": 1
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "Moonshot AI",
+        "alias": "Moonshot AI",
+        "score": 5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -4809,6 +5726,13 @@
         "score": 1
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Multi-Factor Authentication",
+        "alias": "Multi-Factor Authentication",
+        "score": 5
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Multi-label",
@@ -4849,13 +5773,6 @@
         "word": "Multilingual",
         "alias": "Multilingual",
         "score": 1
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
-        "word": "Multimodal",
-        "alias": "Multi-modal",
-        "score": 0
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -4921,6 +5838,13 @@
         "score": 10
     },
     {
+        "category": "ComputerVision",
+        "language": "English",
+        "word": "Nano Banana",
+        "alias": "Nano Banana",
+        "score": 5
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Narrative",
@@ -4970,6 +5894,27 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "NDR",
+        "alias": "NDR",
+        "score": 1
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "NEC",
+        "alias": "NEC",
+        "score": 3
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Nemotron",
+        "alias": "Nemotron",
+        "score": 5
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "NER",
@@ -5003,6 +5948,13 @@
         "word": "Network",
         "alias": "Network",
         "score": 3
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Network Detection and Response",
+        "alias": "Network Detection and Response",
+        "score": 10
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -5059,6 +6011,34 @@
         "word": "Nintendo",
         "alias": "Nintendo",
         "score": -4
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "Nintendo Switch",
+        "alias": "Nintendo Switch",
+        "score": -5
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "NISC",
+        "alias": "NISC",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "NIST AI RMF",
+        "alias": "NIST AI RMF",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "NIST Cybersecurity Framework",
+        "alias": "NIST Cybersecurity Framework",
+        "score": 5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -5131,6 +6111,13 @@
         "score": 10
     },
     {
+        "category": "Item",
+        "language": "English",
+        "word": "NPU",
+        "alias": "NPU",
+        "score": 3
+    },
+    {
         "category": "Organization",
         "language": "English",
         "word": "NTT",
@@ -5173,6 +6160,13 @@
         "score": 10
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "Observability",
+        "alias": "Observability",
+        "score": 3
+    },
+    {
         "category": "ComputerVision",
         "language": "English",
         "word": "OCR",
@@ -5199,6 +6193,20 @@
         "word": "Offline Reinforcement Learning",
         "alias": "Offline Reinforcement Learning",
         "score": 10
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "Ollama",
+        "alias": "Ollama",
+        "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "On-device AI",
+        "alias": "On-device AI",
+        "score": 5
     },
     {
         "category": "MachineLearning",
@@ -5240,14 +6248,7 @@
         "language": "English",
         "word": "Open AI",
         "alias": "OpenAI",
-        "score": 2
-    },
-    {
-        "category": "Organization",
-        "language": "Japanese",
-        "word": "Open AI",
-        "alias": "OpenAI",
-        "score": 2
+        "score": 3
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -5299,10 +6300,17 @@
         "score": 10
     },
     {
-        "category": "Organization",
+        "category": "MachineLearning",
         "language": "English",
-        "word": "OpenAI",
-        "alias": "OpenAI",
+        "word": "Open-Weight Model",
+        "alias": "Open-Weight Model",
+        "score": 7
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "OpenHands",
+        "alias": "OpenHands",
         "score": 3
     },
     {
@@ -5397,6 +6405,34 @@
         "score": 1
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "OWASP",
+        "alias": "OWASP",
+        "score": 7
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "OWASP Top 10",
+        "alias": "OWASP Top 10",
+        "score": 7
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Package Hallucination",
+        "alias": "Package Hallucination",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "PagedAttention",
+        "alias": "PagedAttention",
+        "score": 5
+    },
+    {
         "category": "Organization",
         "language": "English",
         "word": "Palantir",
@@ -5425,6 +6461,13 @@
         "score": 10
     },
     {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Parameter-Efficient Fine-Tuning",
+        "alias": "Parameter-Efficient Fine-Tuning",
+        "score": 8
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Part-of-Speech Tagging",
@@ -5437,6 +6480,13 @@
         "word": "Passage",
         "alias": "Passage",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Passkey",
+        "alias": "Passkey",
+        "score": 5
     },
     {
         "category": "Security",
@@ -5488,6 +6538,20 @@
         "score": 10
     },
     {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "PEFT",
+        "alias": "PEFT",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Penetration Testing",
+        "alias": "Penetration Testing",
+        "score": 8
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Perplexity",
@@ -5521,6 +6585,13 @@
         "word": "Petya",
         "alias": "Petya",
         "score": 10
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "PFN",
+        "alias": "PFN",
+        "score": 5
     },
     {
         "category": "MachineLearning",
@@ -5565,6 +6636,20 @@
         "score": 5
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Physical Intelligence",
+        "alias": "Physical Intelligence",
+        "score": 5
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "PLaMo",
+        "alias": "PLaMo",
+        "score": 8
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Planning Domain Descrition Language",
@@ -5577,6 +6662,13 @@
         "word": "Plausibility",
         "alias": "Plausibility",
         "score": 3
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "PlayStation",
+        "alias": "PlayStation",
+        "score": -5
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -5642,6 +6734,13 @@
         "score": 10
     },
     {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Post-Training",
+        "alias": "Post-Training",
+        "score": 7
+    },
+    {
         "category": "Item",
         "language": "English",
         "word": "PostgreSQL",
@@ -5653,6 +6752,13 @@
         "language": "English",
         "word": "PowerShell",
         "alias": "PowerShell",
+        "score": 1
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "PPO",
+        "alias": "PPO",
         "score": 1
     },
     {
@@ -5698,6 +6804,20 @@
         "score": 0
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Preferred Networks",
+        "alias": "Preferred Networks",
+        "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "Prime Day",
+        "alias": "Prime Day",
+        "score": -8
+    },
+    {
         "category": "Security",
         "language": "English",
         "word": "Privacy",
@@ -5709,6 +6829,13 @@
         "language": "English",
         "word": "Privacy-Preserving AI",
         "alias": "Privacy-Preserving AI",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Privilege Escalation",
+        "alias": "Privilege Escalation",
         "score": 10
     },
     {
@@ -5733,6 +6860,13 @@
         "score": 10
     },
     {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Process Reward Model",
+        "alias": "Process Reward Model",
+        "score": 8
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Prompt",
@@ -5754,11 +6888,25 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Prompt Leaking",
+        "alias": "Prompt Leaking",
+        "score": 8
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Prompt Learning",
         "alias": "Prompt Learning",
         "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Proximal Policy Optimization",
+        "alias": "Proximal Policy Optimization",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -5794,6 +6942,20 @@
         "word": "QA",
         "alias": "Question Answering",
         "score": 6
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Qilin",
+        "alias": "Qilin",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "QLoRA",
+        "alias": "QLoRA",
+        "score": 8
     },
     {
         "category": "Topic",
@@ -5854,15 +7016,29 @@
     {
         "category": "NaturalLanguageProcessing",
         "language": "English",
+        "word": "Qwen 3.5",
+        "alias": "Qwen 3.5",
+        "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Qwen 3.6",
+        "alias": "Qwen 3.6",
+        "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
         "word": "Qwen3",
         "alias": "Qwen",
         "score": 10
     },
     {
-        "category": "MachineLearning",
+        "category": "Security",
         "language": "English",
-        "word": "RAG",
-        "alias": "Retrieval-Augmented Generation",
+        "word": "RaaS",
+        "alias": "RaaS",
         "score": 8
     },
     {
@@ -5889,20 +7065,34 @@
     {
         "category": "Security",
         "language": "English",
+        "word": "RansomHub",
+        "alias": "RansomHub",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
         "word": "Ransomware",
         "alias": "Ransomware",
         "score": 5
     },
     {
-        "category": "Item",
+        "category": "Security",
         "language": "English",
-        "word": "Raspberry Pi",
-        "alias": "Raspberry Pi",
-        "score": -4
+        "word": "Ransomware-as-a-Service",
+        "alias": "Ransomware-as-a-Service",
+        "score": 10
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "Rapidus",
+        "alias": "Rapidus",
+        "score": 3
     },
     {
         "category": "Item",
-        "language": "Japanese",
+        "language": "English",
         "word": "Raspberry Pi",
         "alias": "Raspberry Pi",
         "score": -4
@@ -5990,6 +7180,13 @@
         "word": "Recurrent Neural Network",
         "alias": "Recurrent Neural Network",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Red Teaming",
+        "alias": "Red Teaming",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -6090,6 +7287,13 @@
         "score": 10
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Reranker",
+        "alias": "Reranker",
+        "score": 7
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Resource-scarce",
@@ -6118,25 +7322,11 @@
         "score": 10
     },
     {
-        "category": "MachineLearning",
-        "language": "English",
-        "word": "Retrieval Augmented Generation",
-        "alias": "Retrieval-Augmented Generation",
-        "score": 5
-    },
-    {
         "category": "Security",
         "language": "English",
         "word": "Retrieval Poisoning Attack",
         "alias": "Retrieval Poisoning Attack",
         "score": 10
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
-        "word": "Retrieval-Augmented Generation",
-        "alias": "Retrieval-Augmented Generation",
-        "score": 6
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -6155,8 +7345,36 @@
     {
         "category": "MachineLearning",
         "language": "English",
+        "word": "Reward Hacking",
+        "alias": "Reward Hacking",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
         "word": "Reward Model",
         "alias": "Reward Model",
+        "score": 8
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "rinna",
+        "alias": "rinna",
+        "score": 3
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "RISC-V",
+        "alias": "RISC-V",
+        "score": 5
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "RLAIF",
+        "alias": "RLAIF",
         "score": 8
     },
     {
@@ -6237,6 +7455,13 @@
         "score": -2
     },
     {
+        "category": "Item",
+        "language": "English",
+        "word": "Rubin",
+        "alias": "Rubin",
+        "score": 3
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Rule-based",
@@ -6253,9 +7478,30 @@
     {
         "category": "Organization",
         "language": "English",
+        "word": "Safe Superintelligence",
+        "alias": "Safe Superintelligence",
+        "score": 5
+    },
+    {
+        "category": "Organization",
+        "language": "English",
         "word": "Sakana AI",
         "alias": "Sakana AI",
         "score": 5
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "Salesforce",
+        "alias": "Salesforce",
+        "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Salt Typhoon",
+        "alias": "Salt Typhoon",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -6274,9 +7520,30 @@
     {
         "category": "Organization",
         "language": "English",
+        "word": "Samsung",
+        "alias": "Samsung",
+        "score": 3
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Sandbox Evasion",
+        "alias": "Sandbox Evasion",
+        "score": 8
+    },
+    {
+        "category": "Organization",
+        "language": "English",
         "word": "Sansan",
         "alias": "Sansan",
         "score": 0
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Sarashina",
+        "alias": "Sarashina",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -6293,6 +7560,20 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "SB Intuitions",
+        "alias": "SB Intuitions",
+        "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "SBOM",
+        "alias": "SBOM",
+        "score": 8
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "Scalability",
@@ -6300,11 +7581,25 @@
         "score": 1
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Scale AI",
+        "alias": "Scale AI",
+        "score": 3
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Scaling Law",
         "alias": "Scaling Law",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Scattered Spider",
+        "alias": "Scattered Spider",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -6344,6 +7639,13 @@
     {
         "category": "Security",
         "language": "English",
+        "word": "Secure Multi-party Computation",
+        "alias": "Secure Multi-party Computation",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
         "word": "Security",
         "alias": "Security",
         "score": 9
@@ -6361,6 +7663,13 @@
         "word": "Security Operation Center",
         "alias": "Security Operation Center",
         "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Security Orchestration",
+        "alias": "Security Orchestration",
+        "score": 10
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -6396,6 +7705,13 @@
         "word": "Self-Distillation",
         "alias": "Self-Distillation",
         "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Self-Play",
+        "alias": "Self-Play",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -6489,11 +7805,25 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "ServiceNow",
+        "alias": "ServiceNow",
+        "score": 1
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "SGD",
         "alias": "Stochastic Gradient Descent",
         "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "SGLang",
+        "alias": "SGLang",
+        "score": 5
     },
     {
         "category": "Security",
@@ -6503,11 +7833,32 @@
         "score": 8
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "SIEM",
+        "alias": "SIEM",
+        "score": 8
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "Silicon Photonics",
+        "alias": "Silicon Photonics",
+        "score": 5
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "SIM",
         "alias": "SIM",
         "score": -6
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Sim2Real",
+        "alias": "Sim2Real",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -6533,16 +7884,16 @@
     {
         "category": "MachineLearning",
         "language": "English",
-        "word": "Simulation",
-        "alias": "Simulator",
-        "score": 6
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
         "word": "sine",
         "alias": "sine",
         "score": 1
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "SK Hynix",
+        "alias": "SK Hynix",
+        "score": 3
     },
     {
         "category": "Security",
@@ -6559,6 +7910,13 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Slopsquatting",
+        "alias": "Slopsquatting",
+        "score": 8
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Slot Filling",
@@ -6571,6 +7929,13 @@
         "word": "Small Language Model",
         "alias": "Small Language Model",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "Small Modular Reactor",
+        "alias": "Small Modular Reactor",
+        "score": 1
     },
     {
         "category": "Topic",
@@ -6594,6 +7959,13 @@
         "score": 1
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "SOAR",
+        "alias": "SOAR",
+        "score": 1
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "SOC",
@@ -6613,6 +7985,13 @@
         "word": "Softmax",
         "alias": "Softmax",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Software Bill of Materials",
+        "alias": "Software Bill of Materials",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -6664,11 +8043,25 @@
         "score": 1
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "Sovereign AI",
+        "alias": "Sovereign AI",
+        "score": 5
+    },
+    {
         "category": "Organization",
         "language": "English",
         "word": "SpaceX",
         "alias": "SpaceX",
         "score": 2
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Sparse Autoencoder",
+        "alias": "Sparse Autoencoder",
+        "score": 10
     },
     {
         "category": "MachineLearning",
@@ -6846,6 +8239,13 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Stockmark",
+        "alias": "Stockmark",
+        "score": 3
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Stop Words",
@@ -6865,6 +8265,13 @@
         "word": "Structured Bandit",
         "alias": "Structured Bandit",
         "score": 10
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Structured Output",
+        "alias": "Structured Output",
+        "score": 7
     },
     {
         "category": "Security",
@@ -6895,6 +8302,13 @@
         "score": 1
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Subagent",
+        "alias": "Subagent",
+        "score": 7
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Subgraph Anomaly Detection",
@@ -6921,6 +8335,13 @@
         "word": "SuperGLUE",
         "alias": "SuperGLUE",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "English",
+        "word": "Superintelligence",
+        "alias": "Superintelligence",
+        "score": 7
     },
     {
         "category": "MachineLearning",
@@ -6958,11 +8379,25 @@
         "score": -2
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "SWE-bench",
+        "alias": "SWE-bench",
+        "score": 8
+    },
+    {
         "category": "Item",
         "language": "English",
         "word": "Switching Hub",
         "alias": "Switching Hub",
         "score": 1
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Sycophancy",
+        "alias": "Sycophancy",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -6976,13 +8411,6 @@
         "language": "English",
         "word": "Synthesize",
         "alias": "Synthesize",
-        "score": 1
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
-        "word": "synthetic data",
-        "alias": "synthetic data",
         "score": 1
     },
     {
@@ -7005,6 +8433,13 @@
         "word": "Synthetic Language",
         "alias": "Synthetic Language",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "System Prompt Leaking",
+        "alias": "System Prompt Leaking",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -7070,6 +8505,13 @@
         "score": 3
     },
     {
+        "category": "NaturalLanguageProcessing",
+        "language": "English",
+        "word": "Terminal-Bench",
+        "alias": "Terminal-Bench",
+        "score": 5
+    },
+    {
         "category": "Organization",
         "language": "English",
         "word": "Tesla",
@@ -7089,6 +8531,13 @@
         "word": "Test-Time Compute",
         "alias": "Test-Time Compute",
         "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Test-Time Training",
+        "alias": "Test-Time Training",
+        "score": 7
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -7329,6 +8778,34 @@
         "score": 1
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Thinking Machines Lab",
+        "alias": "Thinking Machines Lab",
+        "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Threat Actor",
+        "alias": "Threat Actor",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Threat Hunting",
+        "alias": "Threat Hunting",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Threat Intelligence",
+        "alias": "Threat Intelligence",
+        "score": 10
+    },
+    {
         "category": "Item",
         "language": "English",
         "word": "TikTok",
@@ -7378,6 +8855,20 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "Tool Poisoning",
+        "alias": "Tool Poisoning",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Tool Shadowing",
+        "alias": "Tool Shadowing",
+        "score": 8
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Tool Use",
@@ -7422,9 +8913,23 @@
     {
         "category": "Organization",
         "language": "English",
+        "word": "Toshiba",
+        "alias": "Toshiba",
+        "score": 3
+    },
+    {
+        "category": "Organization",
+        "language": "English",
         "word": "Toyota",
         "alias": "Toyota",
         "score": 3
+    },
+    {
+        "category": "Item",
+        "language": "English",
+        "word": "TPU",
+        "alias": "TPU",
+        "score": 5
     },
     {
         "category": "MachineLearning",
@@ -7481,6 +8986,13 @@
         "word": "Truthfullness",
         "alias": "Truthfullness",
         "score": 10
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "TSMC",
+        "alias": "TSMC",
+        "score": 3
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -7546,6 +9058,13 @@
         "score": 1
     },
     {
+        "category": "Topic",
+        "language": "English",
+        "word": "Unboxing",
+        "alias": "Unboxing",
+        "score": -7
+    },
+    {
         "category": "MachineLearning",
         "language": "English",
         "word": "Uni-Directional",
@@ -7558,6 +9077,13 @@
         "word": "UniEval",
         "alias": "UniEval",
         "score": 1
+    },
+    {
+        "category": "Organization",
+        "language": "English",
+        "word": "Unitree",
+        "alias": "Unitree",
+        "score": 3
     },
     {
         "category": "MachineLearning",
@@ -7595,6 +9121,20 @@
         "score": 7
     },
     {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Vector Database",
+        "alias": "Vector Database",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "Vector Search",
+        "alias": "Vector Search",
+        "score": 8
+    },
+    {
         "category": "ComputerVision",
         "language": "English",
         "word": "Veo",
@@ -7614,6 +9154,13 @@
         "word": "Vibe Coding",
         "alias": "Vibe Coding",
         "score": 4
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Vibe Hacking",
+        "alias": "Vibe Hacking",
+        "score": 8
     },
     {
         "category": "ComputerVision",
@@ -7686,13 +9233,6 @@
         "score": 1
     },
     {
-        "category": "NaturalLanguageProcessing",
-        "language": "English",
-        "word": "Vision Transformer",
-        "alias": "Vision Transformer",
-        "score": 10
-    },
-    {
         "category": "ComputerVision",
         "language": "English",
         "word": "Vision Transformer",
@@ -7714,6 +9254,13 @@
         "score": 10
     },
     {
+        "category": "ComputerVision",
+        "language": "English",
+        "word": "Vision-Language-Action",
+        "alias": "Vision-Language-Action",
+        "score": 10
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Visual Question Answering",
@@ -7726,6 +9273,20 @@
         "word": "Visually Rich Document Understanding",
         "alias": "Visually Rich Document Understanding",
         "score": 10
+    },
+    {
+        "category": "ComputerVision",
+        "language": "English",
+        "word": "VLA",
+        "alias": "VLA",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "vLLM",
+        "alias": "vLLM",
+        "score": 7
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -7754,6 +9315,13 @@
         "word": "Voice Cloning",
         "alias": "Voice Cloning",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Volt Typhoon",
+        "alias": "Volt Typhoon",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -7812,6 +9380,13 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Waymo",
+        "alias": "Waymo",
+        "score": 3
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "English",
         "word": "Weak Supervision",
@@ -7835,13 +9410,6 @@
     {
         "category": "MachineLearning",
         "language": "English",
-        "word": "Weakly-supervised Learning",
-        "alias": "Weakly-supervised Learning",
-        "score": 10
-    },
-    {
-        "category": "MachineLearning",
-        "language": "English",
         "word": "Web Agent",
         "alias": "Web Agent",
         "score": 10
@@ -7854,18 +9422,18 @@
         "score": 5
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "WebAuthn",
+        "alias": "WebAuthn",
+        "score": 5
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "Webサーバ",
         "alias": "Webサーバ",
         "score": 1
-    },
-    {
-        "category": "Organization",
-        "language": "English",
-        "word": "Weymo",
-        "alias": "Weymo",
-        "score": 3
     },
     {
         "category": "Item",
@@ -7931,6 +9499,20 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "World Labs",
+        "alias": "World Labs",
+        "score": 5
+    },
+    {
+        "category": "MachineLearning",
+        "language": "English",
+        "word": "World Model",
+        "alias": "World Model",
+        "score": 10
+    },
+    {
         "category": "Topic",
         "language": "English",
         "word": "X",
@@ -7950,6 +9532,13 @@
         "word": "xAI",
         "alias": "xAI",
         "score": 1
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "XDR",
+        "alias": "XDR",
+        "score": 8
     },
     {
         "category": "NaturalLanguageProcessing",
@@ -7973,6 +9562,13 @@
         "score": 3
     },
     {
+        "category": "Security",
+        "language": "English",
+        "word": "YARA",
+        "alias": "YARA",
+        "score": 5
+    },
+    {
         "category": "ComputerVision",
         "language": "English",
         "word": "Yolo",
@@ -7985,6 +9581,13 @@
         "word": "Zero Trust",
         "alias": "Zero Trust",
         "score": 6
+    },
+    {
+        "category": "Security",
+        "language": "English",
+        "word": "Zero-day",
+        "alias": "Zero-day",
+        "score": 10
     },
     {
         "category": "MachineLearning",
@@ -8001,11 +9604,32 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "English",
+        "word": "Zhipu AI",
+        "alias": "Zhipu AI",
+        "score": 3
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "Z世代",
         "alias": "Z-Generation",
         "score": -2
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "おすすめ",
+        "alias": "おすすめ",
+        "score": -5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "お買い得",
+        "alias": "お買い得",
+        "score": -9
     },
     {
         "category": "Topic",
@@ -8027,6 +9651,20 @@
         "word": "ねとらぼ",
         "alias": "ねとらぼ",
         "score": -30
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "ふるさと納税",
+        "alias": "ふるさと納税",
+        "score": -8
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "まとめ買い",
+        "alias": "まとめ買い",
+        "score": -7
     },
     {
         "category": "Topic",
@@ -8134,6 +9772,20 @@
         "score": 10
     },
     {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "イヤホン",
+        "alias": "イヤホン",
+        "score": -6
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "インシデントレスポンス",
+        "alias": "インシデントレスポンス",
+        "score": 8
+    },
+    {
         "category": "Organization",
         "language": "Japanese",
         "word": "インテル",
@@ -8148,6 +9800,13 @@
         "score": 10
     },
     {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "インフォスティーラー",
+        "alias": "インフォスティーラー",
+        "score": 10
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "イーサリアム",
@@ -8155,11 +9814,25 @@
         "score": 1
     },
     {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "ウェイモ",
+        "alias": "ウェイモ",
+        "score": 3
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "ウェルビーイング",
         "alias": "Well-beging",
         "score": 5
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "エアコン",
+        "alias": "エアコン",
+        "score": -6
     },
     {
         "category": "Organization",
@@ -8174,13 +9847,6 @@
         "word": "エッジ AI",
         "alias": "Edge AI",
         "score": 10
-    },
-    {
-        "category": "Topic",
-        "language": "Japanese",
-        "word": "エッジAI",
-        "alias": "Edge AI",
-        "score": 7
     },
     {
         "category": "Topic",
@@ -8239,6 +9905,27 @@
         "score": 1
     },
     {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "エンボディードAI",
+        "alias": "エンボディードAI",
+        "score": 8
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "エージェンティックコマース",
+        "alias": "エージェンティックコマース",
+        "score": 5
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "エージェンティックコーディング",
+        "alias": "エージェンティックコーディング",
+        "score": 8
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "エージェント",
@@ -8251,6 +9938,13 @@
         "word": "エージェントAI攻撃",
         "alias": "Agentic AI Attack",
         "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "エージェントオーケストレーション",
+        "alias": "エージェントオーケストレーション",
+        "score": 8
     },
     {
         "category": "MachineLearning",
@@ -8290,9 +9984,23 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "オブザーバビリティ",
+        "alias": "オブザーバビリティ",
+        "score": 3
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "オブジェクト検出",
         "alias": "Object Detection",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "オンデバイスAI",
+        "alias": "オンデバイスAI",
+        "score": 5
     },
     {
         "category": "Topic",
@@ -8302,11 +10010,11 @@
         "score": 10
     },
     {
-        "category": "Topic",
+        "category": "MachineLearning",
         "language": "Japanese",
-        "word": "オープンソース",
-        "alias": "Open Source Software",
-        "score": 2
+        "word": "オープンウェイト",
+        "alias": "オープンウェイト",
+        "score": 7
     },
     {
         "category": "Topic",
@@ -8337,10 +10045,31 @@
         "score": 10
     },
     {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "ガジェット",
+        "alias": "ガジェット",
+        "score": -5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "ガバメントAI",
+        "alias": "ガバメントAI",
+        "score": 5
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "ガートナー",
         "alias": "Gartner",
+        "score": 3
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "キオクシア",
+        "alias": "キオクシア",
         "score": 3
     },
     {
@@ -8409,6 +10138,13 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "クーポン",
+        "alias": "クーポン",
+        "score": -8
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "グラフ",
         "alias": "Graph",
         "score": -1
@@ -8444,9 +10180,23 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "グルメ",
+        "alias": "グルメ",
+        "score": -7
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "ケータイ Watch",
         "alias": "ケータイ Watch",
         "score": -4
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "ゲーム機",
+        "alias": "ゲーム機",
+        "score": -5
     },
     {
         "category": "Topic",
@@ -8454,6 +10204,13 @@
         "word": "コネクテッドカー",
         "alias": "Connected Car",
         "score": 7
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "Japanese",
+        "word": "コンテキストエンジニアリング",
+        "alias": "コンテキストエンジニアリング",
+        "score": 10
     },
     {
         "category": "Topic",
@@ -8521,9 +10278,30 @@
     {
         "category": "Security",
         "language": "Japanese",
+        "word": "サイバーセキュリティ戦略",
+        "alias": "サイバーセキュリティ戦略",
+        "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "サイバー対処能力強化法",
+        "alias": "サイバー対処能力強化法",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
         "word": "サイバー攻撃",
         "alias": "Cyber Attack",
         "score": 1
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "Japanese",
+        "word": "サブエージェント",
+        "alias": "サブエージェント",
+        "score": 7
     },
     {
         "category": "Topic",
@@ -8589,6 +10367,20 @@
         "score": 8
     },
     {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "シャープ",
+        "alias": "シャープ",
+        "score": 1
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "シリコンフォトニクス",
+        "alias": "シリコンフォトニクス",
+        "score": 5
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "シンタックス",
@@ -8652,6 +10444,13 @@
         "score": -2
     },
     {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "スマートウォッチ",
+        "alias": "スマートウォッチ",
+        "score": -5
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "スマートハウス",
@@ -8687,11 +10486,32 @@
         "score": 5
     },
     {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "セキュリティクリアランス",
+        "alias": "セキュリティクリアランス",
+        "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "セット割",
+        "alias": "セット割",
+        "score": -7
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "センサー",
         "alias": "Sensor",
         "score": -2
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "セール",
+        "alias": "セール",
+        "score": -8
     },
     {
         "category": "Topic",
@@ -8705,6 +10525,20 @@
         "language": "Japanese",
         "word": "ゼロショット学習",
         "alias": "Zero-shot Learning",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "ゼロデイ",
+        "alias": "ゼロデイ",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "ゼロデイ攻撃",
+        "alias": "ゼロデイ攻撃",
         "score": 10
     },
     {
@@ -8736,6 +10570,13 @@
         "score": 5
     },
     {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "ソブリンAI",
+        "alias": "ソブリンAI",
+        "score": 5
+    },
+    {
         "category": "Organization",
         "language": "Japanese",
         "word": "ソラコム",
@@ -8752,9 +10593,30 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "タイムセール",
+        "alias": "タイムセール",
+        "score": -9
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "タブレット",
+        "alias": "タブレット",
+        "score": -5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "ダイアログ",
         "alias": "Dialogue",
         "score": 1
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "チップレット",
+        "alias": "チップレット",
+        "score": 5
     },
     {
         "category": "Topic",
@@ -8762,6 +10624,13 @@
         "word": "チャットボット",
         "alias": "Chatbot",
         "score": 6
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "ツールポイズニング",
+        "alias": "ツールポイズニング",
+        "score": 10
     },
     {
         "category": "MachineLearning",
@@ -8827,6 +10696,13 @@
         "score": 0
     },
     {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "テレビ",
+        "alias": "テレビ",
+        "score": -4
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "ディープニューラルネットワーク",
@@ -8876,11 +10752,32 @@
         "score": 6
     },
     {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "デジタルフォレンジック",
+        "alias": "デジタルフォレンジック",
+        "score": 8
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "デジタル庁",
+        "alias": "デジタル庁",
+        "score": 5
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "デジタル広告",
         "alias": "Digital Advertising",
         "score": 8
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "デンソー",
+        "alias": "デンソー",
+        "score": 1
     },
     {
         "category": "Topic",
@@ -8899,6 +10796,13 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "データセンター電力",
+        "alias": "データセンター電力",
+        "score": 3
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "データドリブン",
         "alias": "データドリブン",
         "score": 7
@@ -8909,6 +10813,13 @@
         "word": "データポイズニング",
         "alias": "Data Poisoning",
         "score": 10
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "データ主権",
+        "alias": "データ主権",
+        "score": 5
     },
     {
         "category": "Topic",
@@ -9002,6 +10913,13 @@
         "score": 8
     },
     {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "ノートパソコン",
+        "alias": "ノートパソコン",
+        "score": -5
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "ノード分類",
@@ -9021,6 +10939,13 @@
         "word": "ノード異常検知",
         "alias": "ノード異常検知",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "ハニーポット",
+        "alias": "ハニーポット",
+        "score": 8
     },
     {
         "category": "Topic",
@@ -9051,6 +10976,27 @@
         "score": 8
     },
     {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "バイブハッキング",
+        "alias": "バイブハッキング",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "バグバウンティ",
+        "alias": "バグバウンティ",
+        "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "バックドア攻撃",
+        "alias": "バックドア攻撃",
+        "score": 10
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "バッチジョブ",
@@ -9070,6 +11016,13 @@
         "word": "バーチャルリアリティ",
         "alias": "バーチャルリアリティ",
         "score": 7
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "パスキー",
+        "alias": "パスキー",
+        "score": 5
     },
     {
         "category": "Organization",
@@ -9142,6 +11095,20 @@
         "score": -2
     },
     {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "フロンティアモデル",
+        "alias": "フロンティアモデル",
+        "score": 7
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "ブラックフライデー",
+        "alias": "ブラックフライデー",
+        "score": -9
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "ブラックボックス",
@@ -9177,6 +11144,20 @@
         "score": -1
     },
     {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "プライムデー",
+        "alias": "プライムデー",
+        "score": -9
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "プレゼントキャンペーン",
+        "alias": "プレゼントキャンペーン",
+        "score": -7
+    },
+    {
         "category": "NaturalLanguageProcessing",
         "language": "Japanese",
         "word": "プロンプトインジェクション",
@@ -9203,6 +11184,20 @@
         "word": "ヘッドラインニュース",
         "alias": "ヘッドラインニュース",
         "score": -4
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "ベクトルデータベース",
+        "alias": "ベクトルデータベース",
+        "score": 8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "ベクトル検索",
+        "alias": "ベクトル検索",
+        "score": 8
     },
     {
         "category": "Topic",
@@ -9263,6 +11258,13 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "ベストバイ",
+        "alias": "ベストバイ",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "ベンチマーク",
         "alias": "ベンチマーク",
         "score": 5
@@ -9275,11 +11277,32 @@
         "score": 5
     },
     {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "ホンダ",
+        "alias": "ホンダ",
+        "score": 1
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "ポイント",
         "alias": "Point",
         "score": -10
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "ポイント還元",
+        "alias": "ポイント還元",
+        "score": -8
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "ポストトレーニング",
+        "alias": "ポストトレーニング",
+        "score": 7
     },
     {
         "category": "Security",
@@ -9322,6 +11345,13 @@
         "word": "マルウェア",
         "alias": "マルウェア",
         "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "マルウェア解析",
+        "alias": "マルウェア解析",
+        "score": 10
     },
     {
         "category": "Topic",
@@ -9380,6 +11410,13 @@
         "score": 10
     },
     {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "モデルマージ",
+        "alias": "モデルマージ",
+        "score": 7
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "モデル剪定",
@@ -9392,6 +11429,13 @@
         "word": "モデル圧縮",
         "alias": "モデル圧縮",
         "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "モデル崩壊",
+        "alias": "モデル崩壊",
+        "score": 8
     },
     {
         "category": "Topic",
@@ -9413,6 +11457,13 @@
         "word": "モデル軽量化",
         "alias": "モデル軽量化",
         "score": 10
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "モバイルバッテリー",
+        "alias": "モバイルバッテリー",
+        "score": -6
     },
     {
         "category": "Topic",
@@ -9464,6 +11515,20 @@
         "score": 1
     },
     {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "ラテラルムーブメント",
+        "alias": "ラテラルムーブメント",
+        "score": 10
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "ラピダス",
+        "alias": "ラピダス",
+        "score": 3
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "ランキング",
@@ -9492,6 +11557,13 @@
         "score": -9
     },
     {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "リークサイト",
+        "alias": "リークサイト",
+        "score": 5
+    },
+    {
         "category": "Organization",
         "language": "Japanese",
         "word": "ルネサス",
@@ -9504,6 +11576,13 @@
         "word": "ルーター",
         "alias": "ルーター",
         "score": -1
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "レシピ",
+        "alias": "レシピ",
+        "score": -7
     },
     {
         "category": "Topic",
@@ -9548,6 +11627,13 @@
         "score": 3
     },
     {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "世界モデル",
+        "alias": "世界モデル",
+        "score": 10
+    },
+    {
         "category": "Security",
         "language": "Japanese",
         "word": "乗っ取り",
@@ -9557,9 +11643,30 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "予約受付",
+        "alias": "予約受付",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "予約開始",
+        "alias": "予約開始",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "事実検証",
         "alias": "Fact Verification",
         "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "二重恐喝",
+        "alias": "二重恐喝",
+        "score": 8
     },
     {
         "category": "Topic",
@@ -9574,6 +11681,13 @@
         "word": "人工衛星",
         "alias": "Artificial Satellite",
         "score": 1
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "人気ランキング",
+        "alias": "人気ランキング",
+        "score": -6
     },
     {
         "category": "Topic",
@@ -9606,9 +11720,23 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "使ってみた",
+        "alias": "使ってみた",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "価格",
         "alias": "価格",
         "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "保存版",
+        "alias": "保存版",
+        "score": -4
     },
     {
         "category": "Topic",
@@ -9618,10 +11746,38 @@
         "score": 1
     },
     {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "個人情報保護委員会",
+        "alias": "個人情報保護委員会",
+        "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "値下げ",
+        "alias": "値下げ",
+        "score": -8
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "偽陽性比率",
         "alias": "False Positive Rate",
+        "score": 5
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "充電器",
+        "alias": "充電器",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "光電融合",
+        "alias": "光電融合",
         "score": 5
     },
     {
@@ -9632,11 +11788,39 @@
         "score": 1
     },
     {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "内閣サイバーセキュリティセンター",
+        "alias": "内閣サイバーセキュリティセンター",
+        "score": 8
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "再帰ニューラルネットワーク",
         "alias": "Recurrent Neural Network",
         "score": 10
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "冷蔵庫",
+        "alias": "冷蔵庫",
+        "score": -7
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "割引",
+        "alias": "割引",
+        "score": -7
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "創発能力",
+        "alias": "創発能力",
+        "score": 8
     },
     {
         "category": "ComputerVision",
@@ -9653,11 +11837,25 @@
         "score": 1
     },
     {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "半導体",
+        "alias": "半導体",
+        "score": 1
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "単語埋め込み",
         "alias": "Word Embedding",
         "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "占い",
+        "alias": "占い",
+        "score": -8
     },
     {
         "category": "Topic",
@@ -9695,6 +11893,41 @@
         "score": 3
     },
     {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "国家サイバー統括室",
+        "alias": "国家サイバー統括室",
+        "score": 8
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "国産AI",
+        "alias": "国産AI",
+        "score": 8
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "Japanese",
+        "word": "国産LLM",
+        "alias": "国産LLM",
+        "score": 8
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "国立情報学研究所",
+        "alias": "国立情報学研究所",
+        "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "在庫",
+        "alias": "在庫",
+        "score": -5
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "地球温暖化",
@@ -9718,6 +11951,13 @@
     {
         "category": "MachineLearning",
         "language": "Japanese",
+        "word": "報酬ハッキング",
+        "alias": "報酬ハッキング",
+        "score": 10
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
         "word": "報酬モデル",
         "alias": "Reward Model",
         "score": 8
@@ -9728,6 +11968,13 @@
         "word": "変分オートエンコーダ",
         "alias": "Variational Autoencoder",
         "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "多要素認証",
+        "alias": "多要素認証",
+        "score": 5
     },
     {
         "category": "Topic",
@@ -9742,6 +11989,20 @@
         "word": "宇宙",
         "alias": "宇宙",
         "score": 0
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "完全ガイド",
+        "alias": "完全ガイド",
+        "score": -3
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "実機レビュー",
+        "alias": "実機レビュー",
+        "score": -7
     },
     {
         "category": "Topic",
@@ -9786,6 +12047,13 @@
         "score": 10
     },
     {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "小型モジュール炉",
+        "alias": "小型モジュール炉",
+        "score": 1
+    },
+    {
         "category": "MachineLearning",
         "language": "Japanese",
         "word": "小規模言語モデル",
@@ -9823,15 +12091,29 @@
     {
         "category": "Topic",
         "language": "Japanese",
-        "word": "強化学習",
-        "alias": "Reinforcement Learning",
-        "score": 7
+        "word": "形態素解析",
+        "alias": "Morphological Analysis",
+        "score": 8
     },
     {
         "category": "Topic",
         "language": "Japanese",
-        "word": "形態素解析",
-        "alias": "Morphological Analysis",
+        "word": "徹底比較",
+        "alias": "徹底比較",
+        "score": -5
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "情報セキュリティ10大脅威",
+        "alias": "情報セキュリティ10大脅威",
+        "score": 8
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "情報処理推進機構",
+        "alias": "情報処理推進機構",
         "score": 8
     },
     {
@@ -9861,6 +12143,13 @@
         "word": "情報流出",
         "alias": "Data Leak",
         "score": 5
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "情報窃取",
+        "alias": "情報窃取",
+        "score": 10
     },
     {
         "category": "Topic",
@@ -9907,6 +12196,13 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "抽選",
+        "alias": "抽選",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "拡張現実",
         "alias": "AR",
         "score": 10
@@ -9924,6 +12220,13 @@
         "word": "持続可能",
         "alias": "持続可能",
         "score": 0
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "掃除機",
+        "alias": "掃除機",
+        "score": -7
     },
     {
         "category": "MachineLearning",
@@ -10012,9 +12315,72 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "新色",
+        "alias": "新色",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "新製品",
+        "alias": "新製品",
+        "score": -5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "旅行",
+        "alias": "旅行",
+        "score": -5
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "日本電気",
+        "alias": "日本電気",
+        "score": 3
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "日産",
+        "alias": "日産",
+        "score": 1
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "日立",
+        "alias": "日立",
+        "score": 3
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "星座",
+        "alias": "星座",
+        "score": -7
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "暗号資産",
         "alias": "Cryptocurrency",
         "score": 1
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "最安値",
+        "alias": "最安値",
+        "score": -9
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "期間限定",
+        "alias": "期間限定",
+        "score": -6
     },
     {
         "category": "Organization",
@@ -10022,6 +12388,13 @@
         "word": "東京メトロ",
         "alias": "東京メトロ",
         "score": 0
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "東芝",
+        "alias": "東芝",
+        "score": 3
     },
     {
         "category": "MachineLearning",
@@ -10047,9 +12420,30 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "楽天セール",
+        "alias": "楽天セール",
+        "score": -8
+    },
+    {
+        "category": "NaturalLanguageProcessing",
+        "language": "Japanese",
+        "word": "構造化出力",
+        "alias": "構造化出力",
+        "score": 7
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "標準化",
         "alias": "Standardization",
         "score": 6
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "権限昇格",
+        "alias": "権限昇格",
+        "score": 10
     },
     {
         "category": "Topic",
@@ -10073,6 +12467,48 @@
         "score": -2
     },
     {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "汎用人工知能",
+        "alias": "汎用人工知能",
+        "score": 7
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "洗濯機",
+        "alias": "洗濯機",
+        "score": -7
+    },
+    {
+        "category": "Item",
+        "language": "Japanese",
+        "word": "液冷",
+        "alias": "液冷",
+        "score": 3
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "準同型暗号",
+        "alias": "準同型暗号",
+        "score": 8
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "無料配布",
+        "alias": "無料配布",
+        "score": -5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "特価",
+        "alias": "特価",
+        "score": -8
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "特許",
@@ -10087,11 +12523,39 @@
         "score": 10
     },
     {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "理化学研究所",
+        "alias": "理化学研究所",
+        "score": 5
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "理研",
+        "alias": "理研",
+        "score": 1
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "生成AI",
         "alias": "Generative AI",
         "score": 6
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "産業技術総合研究所",
+        "alias": "産業技術総合研究所",
+        "score": 5
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "産総研",
+        "alias": "産総研",
+        "score": 5
     },
     {
         "category": "ComputerVision",
@@ -10143,6 +12607,13 @@
         "score": 10
     },
     {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "破滅的忘却",
+        "alias": "破滅的忘却",
+        "score": 8
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "確率モデル",
@@ -10162,6 +12633,27 @@
         "word": "社会課題",
         "alias": "Social Problem",
         "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "神アプリ",
+        "alias": "神アプリ",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "福袋",
+        "alias": "福袋",
+        "score": -9
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "秘密計算",
+        "alias": "秘密計算",
+        "score": 8
     },
     {
         "category": "Topic",
@@ -10187,6 +12679,27 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "経済安全保障",
+        "alias": "経済安全保障",
+        "score": 5
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "経済産業省",
+        "alias": "経済産業省",
+        "score": 3
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "総務省",
+        "alias": "総務省",
+        "score": 3
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "考古学",
         "alias": "考古学",
         "score": 1
@@ -10203,6 +12716,34 @@
         "language": "Japanese",
         "word": "耐量子暗号",
         "alias": "Post-Quantum Cryptography",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "能動的サイバー防御",
+        "alias": "能動的サイバー防御",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "脅威アクター",
+        "alias": "脅威アクター",
+        "score": 8
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "脅威インテリジェンス",
+        "alias": "脅威インテリジェンス",
+        "score": 10
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "脅威ハンティング",
+        "alias": "脅威ハンティング",
         "score": 10
     },
     {
@@ -10227,11 +12768,25 @@
         "score": 6
     },
     {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "自己対戦",
+        "alias": "自己対戦",
+        "score": 8
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "自然言語処理",
         "alias": "Natural Language Processing",
         "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "芸能",
+        "alias": "芸能",
+        "score": -6
     },
     {
         "category": "Topic",
@@ -10255,6 +12810,13 @@
         "score": 10
     },
     {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "解釈可能性",
+        "alias": "解釈可能性",
+        "score": 8
+    },
+    {
         "category": "Topic",
         "language": "Japanese",
         "word": "言語モデル",
@@ -10274,6 +12836,13 @@
         "word": "説明可能なAI",
         "alias": "Explainable AI",
         "score": 10
+    },
+    {
+        "category": "Organization",
+        "language": "Japanese",
+        "word": "警察庁",
+        "alias": "警察庁",
+        "score": 3
     },
     {
         "category": "Topic",
@@ -10327,6 +12896,34 @@
     {
         "category": "Topic",
         "language": "Japanese",
+        "word": "超知能",
+        "alias": "超知能",
+        "score": 5
+    },
+    {
+        "category": "MachineLearning",
+        "language": "Japanese",
+        "word": "追従性",
+        "alias": "追従性",
+        "score": 5
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "送料無料",
+        "alias": "送料無料",
+        "score": -8
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "通販",
+        "alias": "通販",
+        "score": -6
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
         "word": "連合学習",
         "alias": "連合学習",
         "score": 10
@@ -10358,6 +12955,20 @@
         "word": "量子コンピュータ",
         "alias": "Quantum Computer",
         "score": -2
+    },
+    {
+        "category": "Topic",
+        "language": "Japanese",
+        "word": "開封レビュー",
+        "alias": "開封レビュー",
+        "score": -7
+    },
+    {
+        "category": "Security",
+        "language": "Japanese",
+        "word": "間接プロンプトインジェクション",
+        "alias": "間接プロンプトインジェクション",
+        "score": 10
     },
     {
         "category": "MachineLearning",

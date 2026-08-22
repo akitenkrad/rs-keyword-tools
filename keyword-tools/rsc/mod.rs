@@ -41,11 +41,17 @@ impl Keyword {
         // return re.compile(
         //     rf"""(?P<PREK>(^|\s|\(|'|")+)(?P<KEYWORD>{_keyword}(s|ing|al|d|ed|\-[^\s]+)*)(?P<POSTK>($|\s|\.|,|:|;|\)|'|")+)""",
         //     flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
+        // Split on the separators first, escape each literal segment, then rejoin with the
+        // separator pattern. Escaping before splitting would corrupt the pattern, and not
+        // escaping at all lets metacharacters through -- e.g. the `.` in "GPT-5.4" would
+        // act as a wildcard and match "GPT-5x4".
         let kwd = self
             .word
             .to_lowercase()
-            .replace("-", r"(\-|\s)*")
-            .replace(" ", r"(\s|\-)*");
+            .split(|c| c == '-' || c == ' ')
+            .map(regex::escape)
+            .collect::<Vec<String>>()
+            .join(r"(\s|\-)*");
         let ptn = format!(
             r#"(^|\s|\(|'|"|\-)+(?i){}(s|ing|al|d|ed|\-[^\s]+)*($|\s|\)|\(|\.|,|:|;|\)|'|")+"#,
             kwd
