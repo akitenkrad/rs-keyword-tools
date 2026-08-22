@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.2.0
+## 1.0.0
 
-No public function signature changed, but matching results and the minimum toolchain did.
+The first stable release. No public function signature changed since 0.1.0, but matching results and the minimum toolchain did, so pin `0.1` if you depend on the old behaviour.
 
 ### Breaking
 
