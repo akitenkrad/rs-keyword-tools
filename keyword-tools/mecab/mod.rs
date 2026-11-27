@@ -1,11 +1,10 @@
 use crate::MECAB_DIC;
 use crate::MECAB_USER_DIC;
 use indicatif::ProgressBar;
-use once_cell::sync::Lazy;
 use std::fs;
 use std::io::{BufReader, Cursor, Write};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{LazyLock, Mutex};
 use vibrato::tokenizer::worker::Worker;
 use vibrato::{Dictionary, Tokenizer};
 
@@ -21,8 +20,9 @@ pub struct MeCabToken {
     pub feature: String,
 }
 
-static MECAB_TOKENIZER: Lazy<Tokenizer> = Lazy::new(|| get_tokenizer());
-static MECAB_WORKER: Lazy<Mutex<Worker>> = Lazy::new(|| Mutex::new(MECAB_TOKENIZER.new_worker()));
+static MECAB_TOKENIZER: LazyLock<Tokenizer> = LazyLock::new(get_tokenizer);
+static MECAB_WORKER: LazyLock<Mutex<Worker>> =
+    LazyLock::new(|| Mutex::new(MECAB_TOKENIZER.new_worker()));
 
 const DIC_URL: &str = "https://github.com/daac-tools/vibrato/releases/download/v0.5.0/unidic-cwj-3_1_1+compact-dual.tar.xz";
 
@@ -30,14 +30,21 @@ const DIC_URL: &str = "https://github.com/daac-tools/vibrato/releases/download/v
 /// Unpacking and renaming afterwards are not covered.
 ///
 /// The deadline belongs here rather than on a watchdog in the caller: a caller-side
-/// deadline can only abandon this thread, and `MECAB_TOKENIZER` is a `once_cell` `Lazy`
-/// that poisons permanently once its initializer panics -- a download that finishes after
-/// being abandoned could never be used.
+/// deadline can only abandon this thread, and `MECAB_TOKENIZER` is a [`LazyLock`] that is
+/// poisoned if its initializer panics; every later access then panics too. A download that
+/// finishes after being abandoned could never be used.
 const DOWNLOAD_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(300);
 
 type DicError = Box<dyn std::error::Error + Send + Sync>;
 
-/// Download the dictionary archive and place it under `~/.mecab/dic/`.
+/// Return the directory used to cache the MeCab dictionary.
+fn dic_dir() -> Result<PathBuf, DicError> {
+    let home = std::env::home_dir()
+        .ok_or_else(|| -> DicError { "could not determine the home directory".into() })?;
+    Ok(home.join(".mecab").join("dic"))
+}
+
+/// Download the dictionary archive and place it under the user's `.mecab/dic/` directory.
 ///
 /// `error_for_status()` matters here: without it an HTTP error response (404 from a moved
 /// release asset, 407 from a proxy, a captive-portal login page) is handed straight to the
@@ -55,7 +62,7 @@ async fn fetch_and_unpack_dic() -> Result<(), DicError> {
         .bytes()
         .await?;
 
-    let dic_dir = PathBuf::from(std::env::var("HOME")?).join(".mecab/dic");
+    let dic_dir = dic_dir()?;
     fs::create_dir_all(&dic_dir)?;
 
     // Unpack into a private staging directory and rename the result into place. Unpacking
@@ -124,10 +131,11 @@ fn sweep_staging_older_than(dic_dir: &Path, stale_after: std::time::Duration) {
 
 /// A staging directory name that concurrent unpacks are practically certain not to share.
 ///
-/// The pid alone is not enough: containers with separate pid namespaces can share a HOME
-/// volume and hand out the same pid, and two instances of this crate inside one process
-/// share it outright. Adding the clock and a process-local counter covers both. It is not
-/// a hard guarantee -- `fs::create_dir` in the caller is what actually claims the name.
+/// The pid alone is not enough: containers with separate pid namespaces can share a home
+/// directory volume and hand out the same pid, and two instances of this crate inside one
+/// process share it outright. Adding the clock and a process-local counter covers both. It
+/// is not a hard guarantee -- `fs::create_dir` in the caller is what actually claims the
+/// name.
 fn staging_name() -> String {
     use std::sync::atomic::{AtomicU64, Ordering};
     static SEQ: AtomicU64 = AtomicU64::new(0);
@@ -193,7 +201,7 @@ fn displace_existing(
 /// load it. Closing that fully needs an inter-process lock; single-process use -- the
 /// normal case -- is unaffected.
 fn unpack_into_place(body: &[u8], staging: &Path, dic_dir: &Path) -> Result<(), DicError> {
-    let decoder = xz2::read::XzDecoder::new(body);
+    let decoder = liblzma::read::XzDecoder::new(body);
     tar::Archive::new(decoder).unpack(staging)?;
 
     let top = Path::new(MECAB_DIC)
@@ -263,15 +271,13 @@ fn needs_download(path: &Path) -> bool {
 
 fn get_tokenizer() -> Tokenizer {
     // create tokenizer
-    let mecab_dic_path = format!(
-        "{}/.mecab/dic/{}",
-        std::env::var("HOME").unwrap(),
-        MECAB_DIC
-    );
+    let mecab_dic_path = dic_dir()
+        .unwrap_or_else(|e| panic!("Failed to determine the MeCab dictionary directory: {e}"))
+        .join(MECAB_DIC);
     // `is_file()`, not `exists()`: an interrupted run can leave a directory or a stray entry
     // at this path, and treating that as installed would skip the download and then fail
     // when the file is opened below.
-    if needs_download(Path::new(&mecab_dic_path)) {
+    if needs_download(&mecab_dic_path) {
         // Download on a dedicated thread that owns its own runtime. Spawning onto an
         // ambient runtime and then blocking this thread deadlocks under a current-thread
         // runtime: the spawned task is never polled while the thread sleeps, so the
@@ -306,55 +312,85 @@ fn get_tokenizer() -> Tokenizer {
 
     let reader = zstd::Decoder::new(fs::File::open(mecab_dic_path).unwrap()).unwrap();
     let mut dic = Dictionary::read(reader).unwrap();
-    let mut f = csv::Reader::from_reader(Cursor::new(MECAB_USER_DIC));
+    let mut f = csv::ReaderBuilder::new()
+        .has_headers(false)
+        .from_reader(Cursor::new(MECAB_USER_DIC));
     let lines = f
         .records()
         .map(|r| r.unwrap())
         .collect::<Vec<csv::StringRecord>>();
-    if lines.len() > 0 {
+    if !lines.is_empty() {
         dic = dic
             .reset_user_lexicon_from_reader(Some(BufReader::new(Cursor::new(MECAB_USER_DIC))))
             .unwrap();
     }
-    return Tokenizer::new(dic)
+    Tokenizer::new(dic)
         .ignore_space(true)
         .unwrap()
-        .max_grouping_len(24);
+        .max_grouping_len(24)
+}
+
+pub(crate) fn mecab_tokenize_with_ranges(text: &str) -> Vec<(String, std::ops::Range<usize>)> {
+    let mut tokens = Vec::new();
+    let mut worker = MECAB_WORKER.lock().unwrap();
+    worker.reset_sentence(text);
+    worker.tokenize();
+
+    for t in worker.token_iter() {
+        tokens.push((t.surface().to_string(), t.range_byte()));
+    }
+    tokens
 }
 
 /// Tokenise Japanese text with MeCab.
 ///
 /// The first call initialises the tokeniser, downloading the dictionary to
-/// `~/.mecab/dic/` if it is not already cached. Later calls reuse it, serialised behind a
-/// mutex.
+/// `~/.mecab/dic/` (`%USERPROFILE%\.mecab\dic\` on Windows) if it is not already cached.
+/// Later calls reuse it, serialised behind a mutex. Each call holds the mutex from resetting
+/// the sentence through collecting every token, so concurrent calls cannot observe one
+/// another's text.
 ///
 /// # Panics
 ///
 /// If the dictionary cannot be downloaded or read.
 pub fn mecab_tokenize(text: &str) -> Vec<MeCabToken> {
     let mut tokens: Vec<MeCabToken> = Vec::new();
-    MECAB_WORKER.lock().unwrap().reset_sentence(text);
-    MECAB_WORKER.lock().unwrap().tokenize();
+    let mut worker = MECAB_WORKER.lock().unwrap();
+    worker.reset_sentence(text);
+    worker.tokenize();
 
-    for t in MECAB_WORKER.lock().unwrap().token_iter() {
+    for t in worker.token_iter() {
         let features = t.feature().split(',').collect::<Vec<&str>>();
         tokens.push(MeCabToken {
             surface: t.surface().to_string(),
-            pos1: features.get(0).unwrap_or(&"").to_string(),
+            pos1: features.first().unwrap_or(&"").to_string(),
             pos2: features.get(1).unwrap_or(&"").to_string(),
             feature: features.get(2).unwrap_or(&"").to_string(),
         });
     }
-    return tokens;
+    tokens
 }
 
 /// Append a word to the MeCab user dictionary CSV.
 ///
-/// Writes to the relative path `src/mecab/dic/user_dic.csv`, so it only has an effect when
-/// the process runs from a checkout laid out that way. The dictionary is embedded at
-/// compile time, so an addition takes effect on the next build.
+/// Writes to the relative path `keyword-tools/mecab/dic/user_dic.csv`, so it has an effect
+/// when the process runs from the workspace root. Existing on-disk entries take precedence
+/// for duplicate detection; if the file is absent, the embedded dictionary is checked.
+/// New rows use the form `"word",1000,1000,0,"Custom Noun","word"`, with CSV escaping for
+/// the word. The dictionary is embedded at compile time, so an addition takes effect on the
+/// next build.
 pub fn add_word_to_user_dic(word: &str) {
-    let mut f = csv::Reader::from_reader(std::io::Cursor::new(MECAB_USER_DIC));
+    add_word_to_user_dic_at(Path::new("keyword-tools/mecab/dic/user_dic.csv"), word);
+}
+
+fn add_word_to_user_dic_at(path: &Path, word: &str) {
+    let disk_contents = path.exists().then(|| fs::read(path).unwrap());
+    let contents = disk_contents
+        .as_deref()
+        .unwrap_or_else(|| MECAB_USER_DIC.as_bytes());
+    let mut f = csv::ReaderBuilder::new()
+        .has_headers(false)
+        .from_reader(Cursor::new(contents));
     let lines = f
         .records()
         .map(|r| r.unwrap())
@@ -367,11 +403,32 @@ pub fn add_word_to_user_dic(word: &str) {
     if tokens.contains(&word) {
         return;
     }
+
     let mut file = fs::OpenOptions::new()
         .create(true)
         .append(true)
-        .open("src/mecab/dic/user_dic.csv")
+        .open(path)
         .unwrap();
-    file.write_all(format!("{},1000,1000,0,カスタム名詞,{}\n", word, word).as_bytes())
-        .unwrap();
+    if contents.last().is_some_and(|last| *last != b'\n') {
+        file.write_all(b"\n").unwrap();
+    }
+
+    let quote = |value: &str| {
+        let mut bytes = Vec::new();
+        {
+            let mut writer = csv::WriterBuilder::new()
+                .has_headers(false)
+                .quote_style(csv::QuoteStyle::Always)
+                .from_writer(&mut bytes);
+            writer.write_record([value]).unwrap();
+            writer.flush().unwrap();
+        }
+        bytes.pop();
+        bytes
+    };
+    let quoted_word = quote(word);
+    file.write_all(&quoted_word).unwrap();
+    file.write_all(b",1000,1000,0,\"Custom Noun\",").unwrap();
+    file.write_all(&quoted_word).unwrap();
+    file.write_all(b"\n").unwrap();
 }

@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.0
+
+No public function signature changed, but Japanese matching results did. Treat it as a fix for false positives; pin `=1.0.0` if you depend on the old Japanese hits.
+
+### Behaviour change
+
+- **Japanese matching now requires script or MeCab-token boundaries instead of accepting every raw substring.** Applications that depend on exact `Language::Japanese` hits or scores are affected: in a 2,000-article evaluation, hits changed for 1,423 articles. The new boundaries remove false positives such as `au` in English prose, `MT` in `GMT`, `KD` in `KDDI`, and `レビュー` in `プレビュー`. Rejoining adjacent ASCII token fragments can also add intended hits, such as `Agent`-family patterns in `Agents`. This change reduces the false positives produced by boundary-free substring matching.
+
+### Added
+
+- Fallible path and reader APIs for external keyword and override JSON, with typed IO and JSON errors that retain path and serde context. Applications can now report configuration failures instead of relying on the panicking legacy loader.
+- `KeywordOverride` and `merge_keywords` support case-insensitive additions, partial replacements, and disabling bundled entries. This lets applications customise the embedded database without copying and maintaining the full JSON file.
+
+### Fixed
+
+- MeCab dictionary caching now resolves the user's home directory with `std::env::home_dir()` and constructs paths with `Path::join`. Reading only `HOME` caused tokenizer initialisation to panic on Windows, where the home directory is normally provided through `USERPROFILE` instead.
+- Concurrent `mecab_tokenize` calls now hold one worker lock across sentence reset, tokenisation, and token collection. Taking three separate locks allowed another caller to replace the sentence between phases, so a call could return tokens from someone else's text.
+- Headerless MeCab user-dictionary CSV is now read with headers disabled, preserving its first entry instead of treating it as column names.
+- `add_word_to_user_dic` now targets `keyword-tools/mecab/dic/user_dic.csv` from the workspace root, writes the same escaped `"word",1000,1000,0,"Custom Noun","word"` format as existing rows, consults an existing on-disk dictionary before the embedded fallback, and repairs a missing final newline. The old path did not exist in this workspace, the unescaped format broke words containing commas, and compile-time-only duplicate checks could append a word twice in one checkout.
+
+### Changed
+
+- The keyword database gained 270 entries and now holds 2,134. The additions cover models released since August 2026 (GPT-6, Claude 5.5, Fable 5.1/5.2, Mythos, Gemini 4), agent tooling (Agent Skills, harness engineering, `CLAUDE.md`/`AGENTS.md`, Claude Ship), AI security benchmarks and attacks (AgentDojo, HarmBench, memory and skill poisoning, LLMjacking), intrusion detection and threat intelligence, social simulation (agent-based models, opinion dynamics, silicon samples), and game and gadget noise terms at negative scores.
+- 510 existing scores changed, and entries at 10 fell from 730 to 317 so that the top weight again marks current core interests. English and Japanese forms of the same concept now agree (`AI Security` and `ジェイルブレイク` 5 → 10, `異常検知` 6 → 10, `Model Context Protocol` 6 → 10), and agent tool use is weighted as a core topic (`Tool Use`, `Function Calling` → 8). General NLP and ML tasks stay in the database at 6 (`Named Entity Recognition`, `Machine Translation`, `Transfer Learning`); computer vision, XR, media generation, and historical malware moved to 5; superseded models dropped to 2–4 (`GPT-4` 3, `Llama 3` 2, `Claude Opus 4.5` 4) and the previous generation to 6–8 (`Claude Opus 5` 8, `GPT-5.6` 7). Short acronyms that collide with ordinary words were lowered (`MT`, `MR`, `KD`, `CAV` → 3, `DoS` → 6). Entries clearly mis-scored at 10 were corrected (`3D Print`, `3D Printer` → -2, `Falcom` → -5, `Alder Lake` → 1). Negative weights that also pushed down AI articles were softened (`価格` -6 → -2, `比較` -2 → -1, `Amazon` -4 → -1, `Apple` -3 → -1), and `レビュー` moved from -7 to -3 with `Code Review` and `コードレビュー` added at 8 so that code-review articles are no longer pushed down. `NTT` rose from -4 to 2, and `Open AI` and `Google DeepMind` to 5.
+- Compiled keyword regular expressions are cached by pattern for the lifetime of the process, avoiding the cost of rebuilding all 2,134 patterns on every extraction. Japanese boundary-checked direct matches run first and avoid even fetching the corresponding regular expression.
+- Dependencies were tightened without changing the MSRV: `zstd` moved to 0.14, Tokio now enables only its `rt` feature directly, `once_cell` was replaced with `std::sync::LazyLock`, and unused `async-once-cell`, `serde_derive`, and `tokio-test` declarations were removed. This reduces direct dependency surface and avoids enabling Tokio components the crate does not use.
+- The xz decoder for the dictionary download moved from `xz2`, which is no longer maintained, to `liblzma`, its maintained fork. The API is the same and it bundles a current xz release.
+
 ## 1.0.0
 
 The first stable release. No public function signature changed since 0.1.0, but matching results and the minimum toolchain did, so pin `0.1` if you depend on the old behaviour.

@@ -16,7 +16,7 @@
 ]
 ```
 
-独自のファイルは `load_keywords_from_rsc("path/to/keywords.json")` で読み込みます．同梱のものは `load_keywords()` から使えます．
+独自のファイルは，panic しない `try_load_keywords_from_path("path/to/keywords.json")` で読み込めます．同梱のものは `load_keywords()` から使えます．従来の `load_keywords_from_rsc` も残っていますが，失敗時は panic します．
 
 ## フィールド
 
@@ -30,19 +30,43 @@
 
 `score` は符号付き整数で，浮動小数点数ではありません．
 
+外部キーワードファイルでは `word`，`score`，`language` が必須です．`alias` を省略すると `word` と同じ値になり，`category` を省略すると `Other` になります．一覧に無いカテゴリ名や，JSON の型が異なる値はエラーです．
+
+## 上書きファイル
+
+上書きファイルも JSON 配列ですが，`word` 以外のフィールドは省略できます．
+
+```json
+[
+  { "word": "Edge AI", "score": 6 },
+  { "word": "Old Term", "disabled": true },
+  {
+    "word": "New Term",
+    "score": 5,
+    "language": "English",
+    "alias": "New Term",
+    "category": "Topic"
+  }
+]
+```
+
+`try_load_overrides_from_path` または `load_overrides_from_reader` で読み込み，同梱データベースとともに `merge_keywords` へ渡します．`word` は大文字小文字を区別せずに照合され，一致した既存項目では，上書きファイルにあるフィールドだけが置き換わります．`disabled: true` は一致した同梱項目を除き，一致する項目が無ければ何もしません．新規項目には `score` と `language` が必要で，省略した `alias` と `category` には通常の外部キーワードと同じ既定値が入ります．同じ語を複数回指定した場合は最後のレコードが使われ，新規項目は最初に現れた順で元のデータベースの後ろに並びます．
+
 ## スコアの尺度
 
 スコアは文書を順位付け・絞り込むための **興味度の重み** であって，その語が一般にどれだけ重要かを表す中立的な指標ではありません．テキスト中で見つかったキーワードのスコアを合計するとシグナルとノイズが分離できるので，そのために負の値が存在します．同梱のデータベースではスコアは -30 から 10 の範囲にあります．
 
 | スコア | 意味 | 同梱データベースの例 |
 |---|---|---|
-| `10` | 中核的な対象領域 | `Anomaly Detection`，`Prompt Injection`，`Claude Opus 5` |
-| `5`–`8` | 関連の強い技術語，セキュリティ実務，主要ツール | `Zero Trust`，`vLLM`，`EDR`，`Vector Database` |
-| `1`–`4` | 周辺的な技術語，企業，ハードウェア | `Microsoft`，`TSMC`，`Chiplet`，`CVE` |
+| `10` | 中核的な対象領域と，現行世代のフロンティアモデル | `Anomaly Detection`，`Prompt Injection`，`Agent Skills`，`GPT-6.2 Astra` |
+| `5`–`8` | 関連の強い技術語，セキュリティ実務，主要ツール，1 つ前の世代のモデル | `Zero Trust`，`vLLM`，`EDR`，`Claude Opus 5`（8） |
+| `6` | 一般的な NLP・機械学習のタスクと手法．残すが中核ではない | `Named Entity Recognition`，`Machine Translation`，`Transfer Learning` |
+| `5` | コンピュータビジョン，XR，メディア生成，歴史的なマルウェア | `Object Detection`，`Virtual Reality`，`ILOVEYOU` |
+| `1`–`4` | 周辺的な技術語，企業，ハードウェア，2 世代以上前のモデル | `Microsoft`，`TSMC`，`CVE`，`GPT-4`（3） |
 | `0` | 中立，または一般的すぎて重み付けできない | `Benchmark`，`Machine Learning`，`Dataset` |
-| 負値 | 抑制したいノイズ．買い物，ガジェットレビュー，まとめ記事 | `ねとらぼ`（-30），`買いもの`（-16），`3選`（-10），`発売`（-8） |
+| 負値 | 抑制したいノイズ．買い物，ガジェットレビュー，ゲーム，まとめ記事 | `ねとらぼ`（-30），`買いもの`（-16），`3選`（-10），`G-STAR`（-8） |
 
-同梱のスコアは特定の関心（AIセキュリティ，異常検知，マルチエージェントシミュレーション，自然言語処理，AI エージェント）を反映したものです．出発点として扱い，目的に合わせて付け直してください．
+同梱のスコアは特定の関心（AIセキュリティ，異常検知，マルチエージェント・社会シミュレーション，LLM，AI エージェント）を反映したものです．出発点として扱い，目的に合わせて付け直してください．
 
 ### 曖昧な略語
 
@@ -50,17 +74,18 @@
 
 ## 同梱データベースの内容
 
-1,864 件．英語 1,324 件，日本語 540 件です．
+2,134 件．英語 1,557 件，日本語 577 件です．
 
 | カテゴリ | 件数 |
 |---|---|
-| `Topic` | 483 |
-| `NaturalLanguageProcessing` | 445 |
-| `MachineLearning` | 430 |
-| `Security` | 238 |
-| `Organization` | 136 |
-| `Item` | 89 |
+| `Topic` | 552 |
+| `NaturalLanguageProcessing` | 477 |
+| `MachineLearning` | 453 |
+| `Security` | 316 |
+| `Organization` | 158 |
+| `Item` | 123 |
 | `ComputerVision` | 43 |
+| `Other` | 12 |
 
 ## 並び順
 

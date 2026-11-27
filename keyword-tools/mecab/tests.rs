@@ -2,6 +2,13 @@ use super::*;
 use std::time;
 
 #[test]
+fn test_dic_dir_is_below_the_home_directory() {
+    let home = std::env::home_dir().expect("the test environment must have a home directory");
+
+    assert_eq!(dic_dir().unwrap(), home.join(".mecab").join("dic"));
+}
+
+#[test]
 fn test_sample() {
     let path = std::path::Path::new(".");
     println!("{:?}", path.display());
@@ -15,12 +22,77 @@ fn test_sample() {
 #[test]
 fn test_mecab_tokenize() {
     let tokens = mecab_tokenize("すもももももももものうち");
-    assert!(tokens.len() > 0);
+    assert!(!tokens.is_empty());
 
     let st = time::Instant::now();
     let tokens = mecab_tokenize("今日は晴れです。");
-    assert!(tokens.len() > 0);
+    assert!(!tokens.is_empty());
     println!("Elapsed: {:?}", st.elapsed());
+}
+
+#[test]
+fn test_mecab_token_ranges_slice_the_original_text() {
+    let text = "AWS のサービス";
+    let tokens = mecab_tokenize_with_ranges(text);
+
+    assert!(!tokens.is_empty());
+    for (surface, range) in tokens {
+        assert_eq!(&text[range], surface);
+    }
+}
+
+#[test]
+fn test_mecab_tokenize_uses_the_first_user_dictionary_row() {
+    let tokens = mecab_tokenize("AI");
+
+    assert_eq!(tokens.len(), 1);
+    assert_eq!(tokens[0].surface, "AI");
+    assert_eq!(tokens[0].pos1.trim_matches('"'), "Custom Noun");
+}
+
+#[test]
+fn test_mecab_tokenize_isolated_across_concurrent_calls() {
+    const THREADS: usize = 8;
+    const ITERATIONS: usize = 50;
+    const TEXTS: [&str; THREADS] = [
+        "吾輩は猫である。",
+        "今日は青空が広がっています。",
+        "機械学習で文章を分類します。",
+        "東京駅から京都駅まで移動します。",
+        "赤い林檎と黄色い香蕉を買いました。",
+        "安全な並行処理を確認します。",
+        "海辺で白い鳥が飛んでいます。",
+        "山道をゆっくり歩きました。",
+    ];
+
+    let expected = TEXTS.map(|text| {
+        mecab_tokenize(text)
+            .into_iter()
+            .map(|token| token.surface)
+            .collect::<String>()
+    });
+    let barrier = std::sync::Arc::new(std::sync::Barrier::new(THREADS));
+    let handles = TEXTS
+        .into_iter()
+        .zip(expected)
+        .map(|(text, expected)| {
+            let barrier = std::sync::Arc::clone(&barrier);
+            std::thread::spawn(move || {
+                barrier.wait();
+                for _ in 0..ITERATIONS {
+                    let actual = mecab_tokenize(text)
+                        .into_iter()
+                        .map(|token| token.surface)
+                        .collect::<String>();
+                    assert_eq!(actual, expected, "tokenisation leaked state for {text}");
+                }
+            })
+        })
+        .collect::<Vec<_>>();
+
+    for handle in handles {
+        handle.join().unwrap();
+    }
 }
 
 /// Build an xz-compressed tar holding the given (path, contents) entries.
@@ -37,7 +109,7 @@ fn make_archive(entries: &[(&str, &[u8])]) -> Vec<u8> {
         }
         builder.finish().unwrap();
     }
-    let mut encoder = xz2::write::XzEncoder::new(Vec::new(), 1);
+    let mut encoder = liblzma::write::XzEncoder::new(Vec::new(), 1);
     encoder.write_all(&tarball).unwrap();
     encoder.finish().unwrap()
 }
@@ -78,6 +150,9 @@ impl Scratch {
     }
     fn installed(&self) -> std::path::PathBuf {
         self.dic_dir().join(MECAB_DIC)
+    }
+    fn file(&self, name: &str) -> std::path::PathBuf {
+        self.root.join(name)
     }
 }
 
@@ -325,5 +400,72 @@ fn test_sweep_spares_staging_that_is_not_stale_yet() {
     assert!(
         fresh.exists(),
         "a run still in flight must keep its directory"
+    );
+}
+
+#[test]
+fn test_add_word_to_user_dic_at_preserves_a_disk_duplicate() {
+    let s = Scratch::new("user-dic-duplicate");
+    let path = s.file("user_dic.csv");
+    let contents = b"\"Disk Only\",1000,1000,0,\"Custom Noun\",\"Disk Only\"\n";
+    std::fs::write(&path, contents).unwrap();
+
+    add_word_to_user_dic_at(&path, "Disk Only");
+
+    assert_eq!(std::fs::read(path).unwrap(), contents);
+}
+
+#[test]
+fn test_add_word_to_user_dic_at_uses_embedded_dictionary_when_file_is_missing() {
+    let s = Scratch::new("user-dic-embedded-duplicate");
+    let path = s.file("user_dic.csv");
+
+    add_word_to_user_dic_at(&path, "AI");
+
+    assert!(
+        !path.exists(),
+        "an embedded duplicate must not create a file"
+    );
+}
+
+#[test]
+fn test_add_word_to_user_dic_at_prefers_existing_disk_contents() {
+    let s = Scratch::new("user-dic-disk-precedence");
+    let path = s.file("user_dic.csv");
+    std::fs::write(
+        &path,
+        b"\"Existing\",1000,1000,0,\"Custom Noun\",\"Existing\"\n",
+    )
+    .unwrap();
+
+    add_word_to_user_dic_at(&path, "AI");
+
+    let records = csv::ReaderBuilder::new()
+        .has_headers(false)
+        .from_path(path)
+        .unwrap()
+        .records()
+        .map(Result::unwrap)
+        .collect::<Vec<_>>();
+    assert_eq!(records.len(), 2);
+    assert_eq!(records[1].get(0), Some("AI"));
+}
+
+#[test]
+fn test_add_word_to_user_dic_at_appends_csv_after_missing_newline() {
+    let s = Scratch::new("user-dic-append");
+    let path = s.file("user_dic.csv");
+    std::fs::write(
+        &path,
+        b"\"Existing\",1000,1000,0,\"Custom Noun\",\"Existing\"",
+    )
+    .unwrap();
+
+    add_word_to_user_dic_at(&path, "alpha,beta");
+
+    assert_eq!(
+        std::fs::read_to_string(path).unwrap(),
+        "\"Existing\",1000,1000,0,\"Custom Noun\",\"Existing\"\n\
+         \"alpha,beta\",1000,1000,0,\"Custom Noun\",\"alpha,beta\"\n"
     );
 }

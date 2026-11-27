@@ -25,7 +25,7 @@ This is a Rust workspace with a single crate (`keyword-tools`) that publishes as
 
 - **`rsc`** — Keyword database and extraction engine. Loads ~1,000+ keywords from an embedded JSON dataset (`rsc.json`). English extraction uses regex pattern matching (case-insensitive, handles plurals/verb forms). Japanese extraction uses MeCab tokenization then matches against the keyword set.
 
-- **`mecab`** — Japanese morphological analysis via the `vibrato` crate (MeCab-compatible). Downloads and caches a zstd-compressed IPAdic dictionary to `~/.mecab/dic/` on first use. Provides a global `Mutex<Worker>` tokenizer initialized lazily. Supports a custom user dictionary (`user_dic.csv`) with 1,000+ ML/AI/security terms.
+- **`mecab`** — Japanese morphological analysis via the `vibrato` crate (MeCab-compatible). Downloads and caches a zstd-compressed UniDic dictionary to `~/.mecab/dic/` on first use. Provides a global `Mutex<Worker>` tokenizer initialized lazily. Supports a custom user dictionary (`user_dic.csv`) with 1,000+ ML/AI/security terms.
 
 **Data flow:**
 1. `load_keywords()` → deserializes embedded `rsc.json` into `Vec<Keyword>`
@@ -43,7 +43,7 @@ This is a Rust workspace with a single crate (`keyword-tools`) that publishes as
 ## Patterns to Follow
 
 - Static data is embedded via `include_bytes!` / `include_str!` macros
-- Lazy initialization with `once_cell::sync::Lazy` for the MeCab tokenizer
+- Lazy initialization with `std::sync::LazyLock` for the MeCab tokenizer and the compiled-regex cache (no `once_cell`)
 - Keyword regex patterns are built dynamically in `get_keyword_ptn()` — handles word boundaries, plurals, hyphenated variants
 - The `rsc.json` format: array of objects with fields `word`, `alias`, `score`, `language`, `category`
 - User dictionary CSV format: `word,1000,1000,0,Custom Noun,reading`
@@ -78,13 +78,19 @@ The score is an *interest weight* used to rank and filter articles, not a neutra
 
 | Score | Meaning | Examples |
 |-------|---------|----------|
-| `10` | Core interests: AI security, anomaly detection, multi-agent / social simulation, NLP/LLM, AI agents. Also frontier model names | `Anomaly Detection`, `Prompt Injection`, `Claude Opus 5`, `能動的サイバー防御` |
-| `5`–`8` | Strongly related technical terms, security operations, notable tools | `Zero Trust`, `vLLM`, `EDR`, `Vector Database` |
-| `1`–`4` | Peripheral technical terms, companies, hardware | `Microsoft`, `TSMC`, `Chiplet`, `CVE` |
+| `10` | Core interests: AI security, anomaly detection, multi-agent / social simulation, LLMs, AI agents, AI safety and interpretability. Also current-generation frontier model names | `Anomaly Detection`, `Prompt Injection`, `Agent Skills`, `Opinion Dynamics`, `GPT-6.2 Astra`, `能動的サイバー防御` |
+| `5`–`8` | Strongly related technical terms, security operations, notable tools, the previous model generation | `Zero Trust`, `vLLM`, `EDR`, `STIX`, `Claude Opus 5` (8) |
+| `6` | General NLP / ML tasks and methods — kept, but no longer core | `Named Entity Recognition`, `Machine Translation`, `Transfer Learning`, `LSTM` |
+| `5` | Computer vision, XR, media generation; historical malware kept for reference | `Object Detection`, `Virtual Reality`, `Video Generation`, `ILOVEYOU` |
+| `1`–`4` | Peripheral technical terms, companies, hardware; models two or more generations old | `Microsoft`, `TSMC`, `CVE`, `GPT-4` (3), `Llama 3` (2) |
 | `0` | Neutral or too generic to weight | `Benchmark`, `Machine Learning`, `Dataset` |
-| negative | Noise to suppress: shopping, gadget reviews, listicles, consumer news | `ねとらぼ` (-30), `買いもの` (-16), `3選` (-10), `発売` (-8) |
+| negative | Noise to suppress: shopping, gadget reviews, games, entertainment, listicles, consumer news | `ねとらぼ` (-30), `買いもの` (-16), `3選` (-10), `発売` (-8), `G-STAR` (-8), `PS5` (-6) |
 
 Calibrate a new entry against existing neighbours in the same area rather than introducing a new scale.
+
+- **Keep English and Japanese forms of one concept at the same score** (`AI Security` / `AIセキュリティ`, `Jailbreak` / `ジェイルブレイク`).
+- **Short acronyms that collide with ordinary words or other acronyms stay low** (`MT`, `MR`, `KD`, `APT`, `SOAR` at 1–3); put the weight on the unambiguous long form instead.
+- **When a new model generation ships, move the previous one down**: current generation 10, previous 6–8, older 2–4. Review this on every keyword pass.
 
 **Steps to add a keyword:**
 1. Find the correct insertion point in `keyword-tools/rsc/rsc.json`

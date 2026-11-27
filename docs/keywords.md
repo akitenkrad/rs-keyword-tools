@@ -16,7 +16,7 @@ The database is a JSON array. Each element describes one keyword:
 ]
 ```
 
-Load your own file with `load_keywords_from_rsc("path/to/keywords.json")`; the bundled one is available through `load_keywords()`.
+Load your own file without panicking with `try_load_keywords_from_path("path/to/keywords.json")`; the bundled one is available through `load_keywords()`. The legacy `load_keywords_from_rsc` loader remains available and panics on failure.
 
 ## Fields
 
@@ -30,19 +30,43 @@ Load your own file with `load_keywords_from_rsc("path/to/keywords.json")`; the b
 
 `score` is a signed integer, not a float.
 
+In an external keyword file, `word`, `score`, and `language` are required. `alias` may be omitted and then equals `word`; `category` may be omitted and then becomes `Other`. Unknown category names and values of the wrong JSON type are errors.
+
+## Override files
+
+An override file is also a JSON array, but every field except `word` is optional:
+
+```json
+[
+  { "word": "Edge AI", "score": 6 },
+  { "word": "Old Term", "disabled": true },
+  {
+    "word": "New Term",
+    "score": 5,
+    "language": "English",
+    "alias": "New Term",
+    "category": "Topic"
+  }
+]
+```
+
+Load it with `try_load_overrides_from_path` or `load_overrides_from_reader`, then pass it with the bundled database to `merge_keywords`. A case-insensitive `word` match updates only the fields present in the override. `disabled: true` removes a matching bundled entry; it does nothing when no entry matches. A new entry requires `score` and `language`, while omitted `alias` and `category` use the same defaults as a full keyword file. Repeated override words use the last record, and new entries follow their first appearance order after the base database.
+
 ## The score scale
 
 The score is an *interest weight* for ranking and filtering documents, not a neutral measure of how important a term is in general. Summing the scores of every keyword found in a text separates signal from noise, which is why negative scores exist. In the bundled database scores run from -30 to 10.
 
 | Score | Meaning | Examples from the bundled database |
 |---|---|---|
-| `10` | Core subject matter | `Anomaly Detection`, `Prompt Injection`, `Claude Opus 5` |
-| `5`–`8` | Strongly related terms, security operations, notable tools | `Zero Trust`, `vLLM`, `EDR`, `Vector Database` |
-| `1`–`4` | Peripheral terms, companies, hardware | `Microsoft`, `TSMC`, `Chiplet`, `CVE` |
+| `10` | Core subject matter, and current-generation frontier models | `Anomaly Detection`, `Prompt Injection`, `Agent Skills`, `GPT-6.2 Astra` |
+| `5`–`8` | Strongly related terms, security operations, notable tools, the previous model generation | `Zero Trust`, `vLLM`, `EDR`, `Claude Opus 5` (8) |
+| `6` | General NLP and ML tasks — kept, but not core | `Named Entity Recognition`, `Machine Translation`, `Transfer Learning` |
+| `5` | Computer vision, XR, media generation, historical malware | `Object Detection`, `Virtual Reality`, `ILOVEYOU` |
+| `1`–`4` | Peripheral terms, companies, hardware, models two or more generations old | `Microsoft`, `TSMC`, `CVE`, `GPT-4` (3) |
 | `0` | Neutral, or too generic to weight | `Benchmark`, `Machine Learning`, `Dataset` |
-| negative | Noise to suppress: shopping, gadget reviews, listicles | `ねとらぼ` (-30), `買いもの` (-16), `3選` (-10), `発売` (-8) |
+| negative | Noise to suppress: shopping, gadget reviews, games, listicles | `ねとらぼ` (-30), `買いもの` (-16), `3選` (-10), `G-STAR` (-8) |
 
-The bundled scores reflect one particular set of interests — AI security, anomaly detection, multi-agent simulation, NLP, and AI agents. Treat them as a starting point and rescore for your own purpose.
+The bundled scores reflect one particular set of interests — AI security, anomaly detection, multi-agent and social simulation, LLMs, and AI agents. Treat them as a starting point and rescore for your own purpose.
 
 ### Ambiguous short forms
 
@@ -50,17 +74,18 @@ A short acronym matched case-insensitively will collide with ordinary words: `AP
 
 ## What the bundled database contains
 
-1,864 entries: 1,324 English and 540 Japanese.
+2,134 entries: 1,557 English and 577 Japanese.
 
 | Category | Entries |
 |---|---|
-| `Topic` | 483 |
-| `NaturalLanguageProcessing` | 445 |
-| `MachineLearning` | 430 |
-| `Security` | 238 |
-| `Organization` | 136 |
-| `Item` | 89 |
+| `Topic` | 552 |
+| `NaturalLanguageProcessing` | 477 |
+| `MachineLearning` | 453 |
+| `Security` | 316 |
+| `Organization` | 158 |
+| `Item` | 123 |
 | `ComputerVision` | 43 |
+| `Other` | 12 |
 
 ## Ordering
 

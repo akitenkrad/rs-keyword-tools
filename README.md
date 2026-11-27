@@ -4,7 +4,7 @@
 
 # keyword-tools
 
-Scans a piece of text and returns the keywords it contains, each with a score. English is matched by pattern; Japanese is tokenised with MeCab first, so terms are found on word boundaries rather than by naive substring search. The crate ships with a curated database of 1,864 terms covering machine learning, NLP, computer vision, security, and the organisations around them — or you can supply your own.
+Scans a piece of text and returns the keywords it contains, each with a score. English is matched by pattern; Japanese is tokenised with MeCab first, so terms are found on word boundaries rather than by naive substring search. The crate ships with a curated database of 2,134 terms covering machine learning, NLP, computer vision, security, and the organisations around them — or you can supply your own.
 
 ## Install
 
@@ -14,7 +14,7 @@ cargo add keyword-tools
 
 Requires Rust 1.88 or later. The crate name is `keyword-tools`; the library it exposes is `keywords`.
 
-On its first Japanese tokenisation the crate downloads a MeCab dictionary (about 66 MB) to `~/.mecab/dic/` and caches it there, so that one call needs network access.
+On its first Japanese tokenisation the crate downloads a MeCab dictionary (about 66 MB) to `~/.mecab/dic/` and caches it there, so that one call needs network access. On Windows, that directory is `%USERPROFILE%\.mecab\dic\`.
 
 ## Quick start
 
