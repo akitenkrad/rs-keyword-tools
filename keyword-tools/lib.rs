@@ -1,8 +1,9 @@
 //! Keyword extraction for English and Japanese text.
 //!
 //! [`rsc`] scans a text and returns the keywords it contains, each carrying a score.
-//! English is matched by pattern. Japanese raw-text occurrences must satisfy script or
-//! [`mecab`] token boundaries before a tokenised pattern fallback is tried.
+//! English is matched by pattern. Japanese is matched on word boundaries: a term found in
+//! the raw text counts only where it starts and ends at a change of script or a [`mecab`]
+//! token boundary, and the tokenised text is then tried with the same patterns.
 //! Compiled keyword patterns are cached for the lifetime of the process.
 //!
 //! ```no_run

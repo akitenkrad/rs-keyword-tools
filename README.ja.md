@@ -39,6 +39,19 @@ let text = "生成AIの活用が進む一方、プロンプトインジェクシ
 let found = extract_keywords(text, load_keywords(), Language::Japanese);
 ```
 
+## 独自のキーワード
+
+同梱のデータベースは，同じ形式のファイルで丸ごと差し替えるか，追加・スコア変更・無効化だけを書いた小さなファイルを上に重ねられます．`category` と `alias` は省略できます．
+
+```rust
+use keywords::rsc::{load_keywords, merge_keywords, try_load_overrides_from_path};
+
+let overrides = try_load_overrides_from_path("my-keywords.json")?;
+let keywords = merge_keywords(load_keywords(), overrides)?;
+```
+
+どちらのファイル形式も [キーワードデータベース](docs/keywords.ja.md) で説明しています．
+
 ## ドキュメント
 
 - [ライブラリ API](docs/library.ja.md) — 型・関数と MeCab 分かち書き

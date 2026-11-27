@@ -39,6 +39,19 @@ let text = "生成AIの活用が進む一方、プロンプトインジェクシ
 let found = extract_keywords(text, load_keywords(), Language::Japanese);
 ```
 
+## Your own keywords
+
+Replace the bundled database with a file in the same format, or layer a small file of additions, score changes, and removals on top of it. `category` and `alias` may be omitted.
+
+```rust
+use keywords::rsc::{load_keywords, merge_keywords, try_load_overrides_from_path};
+
+let overrides = try_load_overrides_from_path("my-keywords.json")?;
+let keywords = merge_keywords(load_keywords(), overrides)?;
+```
+
+See [Keyword database](docs/keywords.md) for both file formats.
+
 ## Documentation
 
 - [Library API](docs/library.md) — types, functions, and the MeCab tokeniser
