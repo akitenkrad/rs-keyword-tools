@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+### Behaviour change
+
+- **English matching accepts typographic and Markdown punctuation as keyword boundaries.** Curly quotes, square brackets, `*`, and the Japanese brackets `「」『』（）` now count on both sides, and `/`, `!`, and `?` count after a keyword. Before this, `Anthropic` did not match "Anthropic’s", "[Anthropic's scanner]", or "**Anthropic**", and `JPCERT` did not match "JPCERT/CC", so English text from feeds and Markdown lost hits that a reader would count. A `/` or `.` before a keyword is still not a boundary, so URL segments do not start matching. Only `Language::English` results change; on 2,000 news articles, `Language::Japanese` results were identical to 2.0.0.
+
 ## 2.0.0
 
 Start with the [2.0 migration guide](docs/migration-2.0.md) for before-and-after examples.

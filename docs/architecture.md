@@ -14,7 +14,7 @@ Each keyword is compiled into a regular expression, case-insensitively, anchored
 
 Compiled regular expressions are cached by their complete pattern string for the lifetime of the process. Repeated scans therefore reuse the compiled form instead of rebuilding all keyword patterns.
 
-Boundaries are what stop `GPU` from matching inside "GPUSOROBAN". They are also why a keyword containing a character that never appears at a boundary — a slash, for example — behaves differently from one that does: `JPCERT` does not match "JPCERT/CC", because `/` is not one of the characters allowed to follow a keyword.
+Boundaries are what stop `GPU` from matching inside "GPUSOROBAN". Before a keyword the pattern accepts the start of the text, whitespace, `(`, `[`, `*`, `-`, straight and curly quotes, `「`, `『`, and `（`. After it, it accepts the end of the text, whitespace, brackets, `*`, `/`, `!`, `?`, `.`, `,`, `:`, `;`, straight and curly quotes, `」`, `』`, and `）`. So `Anthropic` matches "Anthropic’s", "[Anthropic's scanner]", and "**Anthropic**", and `JPCERT` matches "JPCERT/CC". A `/` or `.` *before* a keyword is not a boundary, which keeps URL segments such as `www.anthropic.com` from matching.
 
 You can inspect the pattern for any entry:
 

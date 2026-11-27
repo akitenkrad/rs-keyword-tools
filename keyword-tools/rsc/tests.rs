@@ -480,6 +480,28 @@ fn test_keyword_get_keyword_ptn() {
 }
 
 #[test]
+fn test_keyword_ptn_accepts_typographic_and_markdown_boundaries() {
+    let keyword = Keyword::new("Anthropic", 6, Language::English);
+    let re = Regex::new(&keyword.get_keyword_ptn()).unwrap();
+    for text in [
+        "Anthropic’s IPO",
+        "the “Anthropic” deal",
+        "‘Anthropic’ said",
+        "[Anthropic's scanner]",
+        "**Anthropic** shipped",
+        "Is it Anthropic?",
+        "Anthropic!",
+        "Anthropic/OpenAI rivalry",
+        "「Anthropic」",
+    ] {
+        assert!(re.is_match(text), "{text}");
+    }
+    // URL segments stay unmatched: a slash or dot before the word is not a boundary
+    assert!(!re.is_match("https://www.anthropic.com/news"));
+    assert!(!re.is_match("Anthropicx"));
+}
+
+#[test]
 fn test_keyword_ptn_escapes_metacharacters() {
     let keyword =
         Keyword::new("GPT-5.4", 10, Language::English).with_category(Category::MachineLearning);
