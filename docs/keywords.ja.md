@@ -16,7 +16,7 @@
 ]
 ```
 
-独自のファイルは，panic しない `try_load_keywords_from_path("path/to/keywords.json")` で読み込めます．同梱のものは `load_keywords()` から使えます．従来の `load_keywords_from_rsc` も残っていますが，失敗時は panic します．
+独自のファイルは `load_keywords_from_path("path/to/keywords.json")` で読み込めます．同梱のものは `load_keywords()` から使えます．
 
 ## フィールド
 
@@ -26,11 +26,13 @@
 | `alias` | 文字列 | 表示名．通常は `word` と同じ．表記ゆれを正規名に寄せるのに使います（`Open AI` の alias は `OpenAI`） |
 | `score` | 整数 | 興味度の重み．後述します |
 | `language` | `English` \| `Japanese` | どちらの言語の語か．メタデータであり，照合の絞り込みには使われません |
-| `category` | 列挙 | `MachineLearning`，`NaturalLanguageProcessing`，`Security`，`Organization`，`ComputerVision`，`Item`，`Topic`，`Task`，`Other` のいずれか |
+| `category` | 文字列 | 自由形式のカテゴリ名．規則は後述 |
 
 `score` は符号付き整数で，浮動小数点数ではありません．
 
-外部キーワードファイルでは `word`，`score`，`language` が必須です．`alias` を省略すると `word` と同じ値になり，`category` を省略すると `Other` になります．一覧に無いカテゴリ名や，JSON の型が異なる値はエラーです．
+外部キーワードファイルでは `word`，`score`，`language` が必須です．`alias` を省略すると `word` と同じ値になり，`category` を省略すると `Other` になります．カテゴリは JSON 文字列でなければならず，周囲の空白を除いたあとに空ならエラーです．
+
+組み込みの `Category` variant を持つ名前は `MachineLearning`，`NaturalLanguageProcessing`，`Security`，`Organization`，`ComputerVision`，`Item`，`Topic`，`Task`，`Other` の 9 種類です．これらの判定は大文字小文字を区別した完全一致です．それ以外の名前は `Category::Custom` として保持されるため，`"security"` は `Security` ではなく独自カテゴリになります．シリアライズすると同じカテゴリ名が書き戻されます．`KeywordOverride.category` にも同じ規則を適用します．
 
 ## 上書きファイル
 
@@ -50,7 +52,7 @@
 ]
 ```
 
-`try_load_overrides_from_path` または `load_overrides_from_reader` で読み込み，同梱データベースとともに `merge_keywords` へ渡します．`word` は大文字小文字を区別せずに照合され，一致した既存項目では，上書きファイルにあるフィールドだけが置き換わります．`disabled: true` は一致した同梱項目を除き，一致する項目が無ければ何もしません．新規項目には `score` と `language` が必要で，省略した `alias` と `category` には通常の外部キーワードと同じ既定値が入ります．同じ語を複数回指定した場合は最後のレコードが使われ，新規項目は最初に現れた順で元のデータベースの後ろに並びます．
+`load_overrides_from_path` または `load_overrides_from_reader` で読み込み，同梱データベースとともに `merge_keywords` へ渡します．`word` は大文字小文字を区別せずに照合され，一致した既存項目では，上書きファイルにあるフィールドだけが置き換わります．`disabled: true` は一致した同梱項目を除き，一致する項目が無ければ何もしません．新規項目には `score` と `language` が必要で，省略した `alias` と `category` には通常の外部キーワードと同じ既定値が入ります．同じ語を複数回指定した場合は最後のレコードが使われ，新規項目は最初に現れた順で元のデータベースの後ろに並びます．
 
 ## スコアの尺度
 
@@ -75,6 +77,8 @@
 ## 同梱データベースの内容
 
 2,134 件．英語 1,557 件，日本語 577 件です．
+
+同梱項目はすべて組み込みカテゴリを使っており，`Custom` は 0 件です．
 
 | カテゴリ | 件数 |
 |---|---|

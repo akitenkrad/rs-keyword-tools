@@ -2,7 +2,7 @@ use crate::MECAB_DIC;
 use crate::MECAB_USER_DIC;
 use indicatif::ProgressBar;
 use std::fs;
-use std::io::{BufReader, Cursor, Write};
+use std::io::{BufReader, Cursor};
 use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, Mutex};
 use vibrato::tokenizer::worker::Worker;
@@ -369,66 +369,4 @@ pub fn mecab_tokenize(text: &str) -> Vec<MeCabToken> {
         });
     }
     tokens
-}
-
-/// Append a word to the MeCab user dictionary CSV.
-///
-/// Writes to the relative path `keyword-tools/mecab/dic/user_dic.csv`, so it has an effect
-/// when the process runs from the workspace root. Existing on-disk entries take precedence
-/// for duplicate detection; if the file is absent, the embedded dictionary is checked.
-/// New rows use the form `"word",1000,1000,0,"Custom Noun","word"`, with CSV escaping for
-/// the word. The dictionary is embedded at compile time, so an addition takes effect on the
-/// next build.
-pub fn add_word_to_user_dic(word: &str) {
-    add_word_to_user_dic_at(Path::new("keyword-tools/mecab/dic/user_dic.csv"), word);
-}
-
-fn add_word_to_user_dic_at(path: &Path, word: &str) {
-    let disk_contents = path.exists().then(|| fs::read(path).unwrap());
-    let contents = disk_contents
-        .as_deref()
-        .unwrap_or_else(|| MECAB_USER_DIC.as_bytes());
-    let mut f = csv::ReaderBuilder::new()
-        .has_headers(false)
-        .from_reader(Cursor::new(contents));
-    let lines = f
-        .records()
-        .map(|r| r.unwrap())
-        .collect::<Vec<csv::StringRecord>>();
-    let tokens = lines
-        .iter()
-        .map(|r| r.get(0).unwrap())
-        .collect::<Vec<&str>>();
-
-    if tokens.contains(&word) {
-        return;
-    }
-
-    let mut file = fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(path)
-        .unwrap();
-    if contents.last().is_some_and(|last| *last != b'\n') {
-        file.write_all(b"\n").unwrap();
-    }
-
-    let quote = |value: &str| {
-        let mut bytes = Vec::new();
-        {
-            let mut writer = csv::WriterBuilder::new()
-                .has_headers(false)
-                .quote_style(csv::QuoteStyle::Always)
-                .from_writer(&mut bytes);
-            writer.write_record([value]).unwrap();
-            writer.flush().unwrap();
-        }
-        bytes.pop();
-        bytes
-    };
-    let quoted_word = quote(word);
-    file.write_all(&quoted_word).unwrap();
-    file.write_all(b",1000,1000,0,\"Custom Noun\",").unwrap();
-    file.write_all(&quoted_word).unwrap();
-    file.write_all(b"\n").unwrap();
 }

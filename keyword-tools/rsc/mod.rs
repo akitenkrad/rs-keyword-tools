@@ -5,9 +5,11 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::fmt;
+use std::hash::{Hash, Hasher};
 use std::io::Read;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
+use std::str::FromStr;
 use std::sync::{Arc, LazyLock, Mutex, OnceLock};
 
 #[cfg(test)]
@@ -28,7 +30,7 @@ fn compiled_regex(pattern: &str) -> Arc<Regex> {
 
 /// Which language a keyword belongs to, and which matching strategy
 /// [`extract_keywords`] should use.
-#[derive(PartialEq, Debug, Serialize, Deserialize, Clone)]
+#[derive(PartialEq, Debug, Serialize, Deserialize, Clone, Copy, Eq, Hash)]
 pub enum Language {
     English,
     Japanese,
@@ -36,8 +38,24 @@ pub enum Language {
 
 /// The subject area a keyword belongs to. Metadata only -- matching ignores it.
 ///
+/// The nine named variants are the categories built into the bundled database. Other
+/// strings deserialize as [`Category::Custom`]. Category names are case-sensitive and
+/// surrounding whitespace is trimmed; an empty name is a deserialization error, while
+/// [`From`] and [`FromStr`] map it to [`Category::Other`]. Equality and hashing compare
+/// [`Category::as_str`], so `Custom("Security".into())` equals [`Category::Security`].
 /// The default is [`Category::Other`].
-#[derive(PartialEq, Debug, Serialize, Deserialize, Clone, Default)]
+///
+/// # Examples
+///
+/// ```
+/// use keywords::rsc::Category;
+///
+/// assert_eq!(Category::from("Security"), Category::Security);
+/// assert_eq!(Category::from("security"), Category::Custom("security".into()));
+/// assert_eq!(Category::Custom("Security".into()), Category::Security);
+/// ```
+#[non_exhaustive]
+#[derive(Debug, Clone, Default)]
 pub enum Category {
     MachineLearning,
     NaturalLanguageProcessing,
@@ -49,12 +67,106 @@ pub enum Category {
     Task,
     #[default]
     Other,
+    /// A category not built into this crate.
+    Custom(String),
+}
+
+impl Category {
+    /// Return the serialized category name.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::MachineLearning => "MachineLearning",
+            Self::NaturalLanguageProcessing => "NaturalLanguageProcessing",
+            Self::Security => "Security",
+            Self::Organization => "Organization",
+            Self::ComputerVision => "ComputerVision",
+            Self::Item => "Item",
+            Self::Topic => "Topic",
+            Self::Task => "Task",
+            Self::Other => "Other",
+            Self::Custom(value) => value,
+        }
+    }
+}
+
+impl PartialEq for Category {
+    fn eq(&self, other: &Self) -> bool {
+        self.as_str() == other.as_str()
+    }
+}
+
+impl Eq for Category {}
+
+impl Hash for Category {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.as_str().hash(state);
+    }
+}
+
+impl fmt::Display for Category {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for Category {
+    fn from(value: &str) -> Self {
+        match value.trim() {
+            "MachineLearning" => Self::MachineLearning,
+            "NaturalLanguageProcessing" => Self::NaturalLanguageProcessing,
+            "Security" => Self::Security,
+            "Organization" => Self::Organization,
+            "ComputerVision" => Self::ComputerVision,
+            "Item" => Self::Item,
+            "Topic" => Self::Topic,
+            "Task" => Self::Task,
+            "Other" | "" => Self::Other,
+            value => Self::Custom(value.to_string()),
+        }
+    }
+}
+
+impl From<String> for Category {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl FromStr for Category {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
+    }
+}
+
+impl Serialize for Category {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for Category {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        if value.trim().is_empty() {
+            return Err(serde::de::Error::custom("category must not be empty"));
+        }
+        Ok(Self::from(value))
+    }
 }
 
 /// One entry of the keyword database.
 ///
 /// When deserializing JSON, `alias` defaults to `word` and `category` defaults to
 /// [`Category::Other`]. Serialization always includes every public field.
+#[non_exhaustive]
 #[derive(PartialEq, Debug, Serialize, Deserialize, Clone)]
 #[serde(from = "KeywordDefinition")]
 pub struct Keyword {
@@ -183,17 +295,16 @@ impl std::error::Error for KeywordsError {
 /// ```
 /// use keywords::rsc::{KeywordOverride, Language};
 ///
-/// let addition = KeywordOverride {
-///     word: "New Term".to_string(),
-///     score: Some(5),
-///     alias: None,
-///     language: Some(Language::English),
-///     category: None,
-///     disabled: false,
-/// };
+/// let addition = KeywordOverride::new("New Term")
+///     .with_score(5)
+///     .with_language(Language::English);
 /// assert_eq!(addition.alias, None);
+///
+/// let removal = KeywordOverride::new("Old Term").disabled();
+/// assert!(removal.disabled);
 /// ```
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[non_exhaustive]
 pub struct KeywordOverride {
     /// The lookup key and, for additions, the stored word.
     pub word: String,
@@ -210,7 +321,75 @@ pub struct KeywordOverride {
     pub disabled: bool,
 }
 
+impl KeywordOverride {
+    /// Create an override for `word` that changes nothing until builders are applied.
+    pub fn new(word: impl Into<String>) -> Self {
+        Self {
+            word: word.into(),
+            score: None,
+            alias: None,
+            language: None,
+            category: None,
+            disabled: false,
+        }
+    }
+
+    /// Set the replacement score, required for additions.
+    pub fn with_score(mut self, score: isize) -> Self {
+        self.score = Some(score);
+        self
+    }
+
+    /// Set the replacement alias.
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = Some(alias.into());
+        self
+    }
+
+    /// Set the replacement language, required for additions.
+    pub fn with_language(mut self, language: Language) -> Self {
+        self.language = Some(language);
+        self
+    }
+
+    /// Set the replacement category.
+    pub fn with_category(mut self, category: impl Into<Category>) -> Self {
+        self.category = Some(category.into());
+        self
+    }
+
+    /// Mark this override as removing the matching base keyword.
+    pub fn disabled(mut self) -> Self {
+        self.disabled = true;
+        self
+    }
+}
+
 impl Keyword {
+    /// Create a keyword whose alias is `word` and whose category is [`Category::Other`].
+    pub fn new(word: impl Into<String>, score: isize, language: Language) -> Self {
+        let word = word.into();
+        Self {
+            alias: word.clone(),
+            word,
+            score,
+            language,
+            category: Category::Other,
+        }
+    }
+
+    /// Replace the alias used when presenting this keyword.
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = alias.into();
+        self
+    }
+
+    /// Replace this keyword's metadata category.
+    pub fn with_category(mut self, category: impl Into<Category>) -> Self {
+        self.category = category.into();
+        self
+    }
+
     /// The regular expression this keyword is matched with.
     pub fn get_keyword_ptn(&self) -> String {
         // _keyword = self.word.lower().replace("-", r"(\-|\s)*").replace(" ", r"(\s|\-)*")
@@ -243,19 +422,6 @@ impl Keyword {
 /// If the embedded JSON cannot be parsed.
 pub fn load_keywords() -> Vec<Keyword> {
     serde_json::from_slice(SRC_JSON).expect("Unable to parse json")
-}
-
-/// Load a keyword database from a JSON file in the same format as the bundled one.
-///
-/// Use [`try_load_keywords_from_path`] when read and parse failures should be returned
-/// instead of causing a panic.
-///
-/// # Panics
-///
-/// If the file cannot be read or its JSON cannot be parsed.
-pub fn load_keywords_from_rsc(rsc: &str) -> Vec<Keyword> {
-    let src_json = std::fs::read_to_string(rsc).expect("Unable to read file");
-    serde_json::from_str(&src_json).expect("Unable to parse json")
 }
 
 fn load_json_from_reader<R, T>(mut reader: R) -> Result<T, KeywordsError>
@@ -310,12 +476,12 @@ pub fn load_keywords_from_reader<R: Read>(reader: R) -> Result<Vec<Keyword>, Key
 /// # Examples
 ///
 /// ```no_run
-/// use keywords::rsc::try_load_keywords_from_path;
+/// use keywords::rsc::load_keywords_from_path;
 ///
-/// let keywords = try_load_keywords_from_path("keywords.json")?;
+/// let keywords = load_keywords_from_path("keywords.json")?;
 /// # Ok::<(), keywords::rsc::KeywordsError>(())
 /// ```
-pub fn try_load_keywords_from_path(path: impl AsRef<Path>) -> Result<Vec<Keyword>, KeywordsError> {
+pub fn load_keywords_from_path(path: impl AsRef<Path>) -> Result<Vec<Keyword>, KeywordsError> {
     try_load_json_from_path(path.as_ref())
 }
 
@@ -344,12 +510,12 @@ pub fn load_overrides_from_reader<R: Read>(
 /// # Examples
 ///
 /// ```no_run
-/// use keywords::rsc::try_load_overrides_from_path;
+/// use keywords::rsc::load_overrides_from_path;
 ///
-/// let overrides = try_load_overrides_from_path("keyword-overrides.json")?;
+/// let overrides = load_overrides_from_path("keyword-overrides.json")?;
 /// # Ok::<(), keywords::rsc::KeywordsError>(())
 /// ```
-pub fn try_load_overrides_from_path(
+pub fn load_overrides_from_path(
     path: impl AsRef<Path>,
 ) -> Result<Vec<KeywordOverride>, KeywordsError> {
     try_load_json_from_path(path.as_ref())
@@ -367,14 +533,10 @@ pub fn try_load_overrides_from_path(
 ///     load_keywords, merge_keywords, Category, KeywordOverride, Language,
 /// };
 ///
-/// let addition = KeywordOverride {
-///     word: "New Term".to_string(),
-///     score: Some(5),
-///     alias: None,
-///     language: Some(Language::English),
-///     category: Some(Category::Topic),
-///     disabled: false,
-/// };
+/// let addition = KeywordOverride::new("New Term")
+///     .with_score(5)
+///     .with_language(Language::English)
+///     .with_category(Category::Topic);
 /// let keywords = merge_keywords(load_keywords(), vec![addition])?;
 /// assert_eq!(keywords.last().unwrap().word, "New Term");
 /// # Ok::<(), keywords::rsc::KeywordsError>(())
@@ -441,13 +603,11 @@ pub fn merge_keywords(
         let alias = keyword_override
             .alias
             .unwrap_or_else(|| keyword_override.word.clone());
-        merged.push(Keyword {
-            word: keyword_override.word,
-            alias,
-            score,
-            language,
-            category: keyword_override.category.unwrap_or_default(),
-        });
+        merged.push(
+            Keyword::new(keyword_override.word, score, language)
+                .with_alias(alias)
+                .with_category(keyword_override.category.unwrap_or_default()),
+        );
     }
 
     Ok(merged)
@@ -569,7 +729,7 @@ fn direct_japanese_match(text: &str, word: &str, boundaries: &HashSet<usize>) ->
 /// by pattern for the lifetime of the process. Japanese mode accepts raw-text occurrences
 /// only at script or MeCab-token boundaries, then falls back to matching patterns against
 /// tokenised text. English mode matches the patterns directly.
-pub fn extract_keywords(text: &str, keywords: Vec<Keyword>, lang: Language) -> Vec<Keyword> {
+pub fn extract_keywords(text: &str, keywords: &[Keyword], lang: Language) -> Vec<Keyword> {
     let mut extracted_keywords: Vec<Keyword> = Vec::new();
 
     if lang == Language::English {

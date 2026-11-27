@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0
+
+Start with the [2.0 migration guide](docs/migration-2.0.md) for before-and-after examples.
+
+### Breaking
+
+1. **Categories are now open-ended strings.** `Category` is non-exhaustive and adds `Custom(String)`; parsing an unknown, non-empty category now preserves it instead of failing. Exact, case-sensitive names select one of the nine built-ins, surrounding whitespace is trimmed, and an empty JSON string remains invalid. Add a wildcard arm to `match` expressions and use `as_str()` when code needs the stored name. This lets applications extend the taxonomy without waiting for a crate release or losing names during a JSON round trip.
+2. **`Keyword` is non-exhaustive and must be created through its constructor outside this crate.** Replace struct literals with `Keyword::new(word, score, language)`, then use `with_alias` and `with_category` as needed. The constructor defaults the alias to the word and the category to `Other`. `KeywordOverride` is non-exhaustive as well: build it with `KeywordOverride::new(word)` and the `with_score`, `with_alias`, `with_language`, `with_category`, and `disabled` builders. Override JSON files are unaffected. This leaves room to add fields to either type without another source-breaking struct-literal change.
+3. **`extract_keywords` now borrows the keyword slice.** Pass `&keywords` instead of moving or cloning a vector. Matching, result order, and returned values are unchanged; matched keywords are still cloned. Borrowing makes repeated scans possible without reloading or cloning the entire database.
+4. **Loading and MeCab maintenance APIs were simplified.** Rename `try_load_keywords_from_path` to `load_keywords_from_path` and `try_load_overrides_from_path` to `load_overrides_from_path`. The old names and the panicking `load_keywords_from_rsc` were removed. `mecab::add_word_to_user_dic` was also removed; edit `keyword-tools/mecab/dic/user_dic.csv` directly and rebuild instead. One fallible naming scheme avoids implying that the remaining loaders panic, while direct CSV maintenance makes the actual persistent data change explicit.
+
 ## 1.1.0
 
 No public function signature changed, but Japanese matching results did. Treat it as a fix for false positives; pin `=1.0.0` if you depend on the old Japanese hits.

@@ -16,7 +16,7 @@ The database is a JSON array. Each element describes one keyword:
 ]
 ```
 
-Load your own file without panicking with `try_load_keywords_from_path("path/to/keywords.json")`; the bundled one is available through `load_keywords()`. The legacy `load_keywords_from_rsc` loader remains available and panics on failure.
+Load your own file with `load_keywords_from_path("path/to/keywords.json")`; the bundled one is available through `load_keywords()`.
 
 ## Fields
 
@@ -26,11 +26,13 @@ Load your own file without panicking with `try_load_keywords_from_path("path/to/
 | `alias` | string | Display name, usually the same as `word`. Use it to map spellings onto a canonical name — `Open AI` carries the alias `OpenAI` |
 | `score` | integer | Interest weight. See below |
 | `language` | `English` \| `Japanese` | Which language the term belongs to. Metadata only — it does not filter matching |
-| `category` | enum | One of `MachineLearning`, `NaturalLanguageProcessing`, `Security`, `Organization`, `ComputerVision`, `Item`, `Topic`, `Task`, `Other` |
+| `category` | string | A free-form category name; see below |
 
 `score` is a signed integer, not a float.
 
-In an external keyword file, `word`, `score`, and `language` are required. `alias` may be omitted and then equals `word`; `category` may be omitted and then becomes `Other`. Unknown category names and values of the wrong JSON type are errors.
+In an external keyword file, `word`, `score`, and `language` are required. `alias` may be omitted and then equals `word`; `category` may be omitted and then becomes `Other`. A category must be a non-empty JSON string after surrounding whitespace is trimmed; values of another JSON type are errors.
+
+Nine names have built-in `Category` variants: `MachineLearning`, `NaturalLanguageProcessing`, `Security`, `Organization`, `ComputerVision`, `Item`, `Topic`, `Task`, and `Other`. Matching those names is exact and case-sensitive. Any other name is preserved as `Category::Custom`, so `"security"` is custom rather than `Security`. Serialising the value writes the same category name back. `KeywordOverride.category` follows the same rules.
 
 ## Override files
 
@@ -50,7 +52,7 @@ An override file is also a JSON array, but every field except `word` is optional
 ]
 ```
 
-Load it with `try_load_overrides_from_path` or `load_overrides_from_reader`, then pass it with the bundled database to `merge_keywords`. A case-insensitive `word` match updates only the fields present in the override. `disabled: true` removes a matching bundled entry; it does nothing when no entry matches. A new entry requires `score` and `language`, while omitted `alias` and `category` use the same defaults as a full keyword file. Repeated override words use the last record, and new entries follow their first appearance order after the base database.
+Load it with `load_overrides_from_path` or `load_overrides_from_reader`, then pass it with the bundled database to `merge_keywords`. A case-insensitive `word` match updates only the fields present in the override. `disabled: true` removes a matching bundled entry; it does nothing when no entry matches. A new entry requires `score` and `language`, while omitted `alias` and `category` use the same defaults as a full keyword file. Repeated override words use the last record, and new entries follow their first appearance order after the base database.
 
 ## The score scale
 
@@ -75,6 +77,8 @@ A short acronym matched case-insensitively will collide with ordinary words: `AP
 ## What the bundled database contains
 
 2,134 entries: 1,557 English and 577 Japanese.
+
+All bundled entries use built-in categories; none are `Custom`.
 
 | Category | Entries |
 |---|---|

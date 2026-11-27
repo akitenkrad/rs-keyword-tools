@@ -2,7 +2,7 @@
 
 # How matching works
 
-`extract_keywords(text, keywords, language)` tries every entry in the database against the text and returns the ones that match. The `language` argument picks the strategy, not a subset of the database — an English keyword is tested against Japanese text too, and vice versa.
+`extract_keywords(text, &keywords, language)` borrows a keyword slice, tries every entry against the text, and returns clones of the ones that match. The input can therefore be reused for later scans. The `language` argument picks the strategy, not a subset of the database — an English keyword is tested against Japanese text too, and vice versa.
 
 ## The English path
 
@@ -60,7 +60,7 @@ The install is safe for a single process. Several processes fetching the diction
 
 Two things are compiled into the binary: the keyword database (`rsc.json`) and the MeCab user dictionary (`user_dic.csv`), a list of machine-learning and security terms that keeps MeCab from splitting them apart. Neither needs to be present at runtime. Only the system dictionary is fetched.
 
-`add_word_to_user_dic` is a checkout-maintenance helper: from the workspace root it appends an escaped row to `keyword-tools/mecab/dic/user_dic.csv`. Duplicate checks use that file when it exists and fall back to the embedded copy only when it does not; a rebuild is still required before the tokenizer sees the addition.
+To add a user-dictionary word in a checkout, edit `keyword-tools/mecab/dic/user_dic.csv` directly, preserving its headerless CSV format and avoiding duplicates. Rebuild before expecting the tokenizer to see the addition, because the file is embedded at compile time.
 
 ## Repository layout
 

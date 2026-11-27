@@ -9,39 +9,29 @@
 ### キーワードの読み込み
 
 ```rust
-use keywords::rsc::{load_keywords, load_keywords_from_rsc};
+use keywords::rsc::{load_keywords, load_keywords_from_path, KeywordsError};
 
 // crate に同梱されたデータベース．
 let keywords = load_keywords();
 
 // 同じ JSON 形式の独自ファイル．
-let keywords = load_keywords_from_rsc("path/to/keywords.json");
-```
-
-`load_keywords()` はコンパイル時に埋め込まれた JSON を復元するため，実行時にファイルを必要としません．`load_keywords_from_rsc()` は指定されたパスを読みます．どちらも JSON を解析できなければ panic します．
-
-アプリケーションから外部データベースを使う場合は，panic しない読み込み関数を利用できます．
-
-```rust
-use keywords::rsc::{try_load_keywords_from_path, KeywordsError};
-
 fn main() -> Result<(), KeywordsError> {
-    let keywords = try_load_keywords_from_path("path/to/keywords.json")?;
+    let keywords = load_keywords_from_path("path/to/keywords.json")?;
     Ok(())
 }
 ```
 
-`load_keywords_from_reader(reader)` は，任意の `std::io::Read` に同じ検証を行います．どちらも失敗時は `KeywordsError::Io` または `KeywordsError::Json` を返し，パスを使う関数のエラーにはそのパスも含まれます．外部キーワードでは `alias` を省略すると `word`，`category` を省略すると `Other` になります．`word`，`score`，`language` は必須です．
+`load_keywords()` はコンパイル時に埋め込まれた JSON を復元するため，実行時にファイルを必要としません．`load_keywords_from_path(path)` と `load_keywords_from_reader(reader)` は panic せず，失敗時に `KeywordsError::Io` または `KeywordsError::Json` を返します．パスを使う関数のエラーにはそのパスも含まれます．外部キーワードでは `alias` を省略すると `word`，`category` を省略すると `Other` になります．`word`，`score`，`language` は必須です．明示的な `null` は省略とは異なり，これらのフィールドでは従来どおりエラーです．
 
 同梱データベースを残しつつ，項目単位で追加・上書き・無効化するには，上書きファイルを読み込んで重ね合わせます．
 
 ```rust
 use keywords::rsc::{
-    load_keywords, merge_keywords, try_load_overrides_from_path, KeywordsError,
+    load_keywords, load_overrides_from_path, merge_keywords, KeywordsError,
 };
 
 fn main() -> Result<(), KeywordsError> {
-    let overrides = try_load_overrides_from_path("path/to/keyword-overrides.json")?;
+    let overrides = load_overrides_from_path("path/to/keyword-overrides.json")?;
     let keywords = merge_keywords(load_keywords(), overrides)?;
     Ok(())
 }
@@ -49,7 +39,7 @@ fn main() -> Result<(), KeywordsError> {
 
 上書き対象の `word` は大文字小文字を区別せずに照合されます．既存項目では指定されていないフィールドが保たれ，`disabled: true` は一致した項目を除きます．新規項目は同梱項目の後ろに追加されます．`load_overrides_from_reader(reader)` を使えば，別の reader から上書き配列を読み込めます．
 
-利用側のコマンドラインアプリケーションでは，`--keywords <path>` または環境変数を受け取り，指定があれば `try_load_keywords_from_path`，無ければ `load_keywords()` を使う構成にできます．
+利用側のコマンドラインアプリケーションでは，`--keywords <path>` または環境変数を受け取り，指定があれば `load_keywords_from_path`，無ければ `load_keywords()` を使う構成にできます．
 
 ### キーワードの抽出
 
@@ -57,7 +47,8 @@ fn main() -> Result<(), KeywordsError> {
 use keywords::rsc::{extract_keywords, load_keywords, Language};
 
 let text = "Large Language Models improved Text Summarization and Machine Translation.";
-let found = extract_keywords(text, load_keywords(), Language::English);
+let keywords = load_keywords();
+let found = extract_keywords(text, &keywords, Language::English);
 
 for keyword in &found {
     println!("{} ({:?}) score {}", keyword.word, keyword.category, keyword.score);
@@ -68,11 +59,12 @@ for keyword in &found {
 
 コンパイル済みの正規表現はパターンごとにプロセス終了までキャッシュされるため，後続の走査では同じキーワードのパターンを再コンパイルしません．
 
-キーワードのリストは **値渡し** である点に注意してください．2 つ目のテキストを走査するには `load_keywords()` を呼び直すか，ベクタを clone します．
+キーワードのリストはスライスとして借用されます．同じデータベースで複数のテキストを走査でき，一致した `Keyword` は各結果へ clone されます．
 
 ```rust
-let first = extract_keywords(text_a, load_keywords(), Language::English);
-let second = extract_keywords(text_b, load_keywords(), Language::English);
+let keywords = load_keywords();
+let first = extract_keywords(text_a, &keywords, Language::English);
+let second = extract_keywords(text_b, &keywords, Language::English);
 ```
 
 `Language` 引数は照合方式を選ぶものであって，データベースを絞り込むものではありません．渡したモードで全項目が試されます．日本語モードでは，生テキスト上の出現を文字種と MeCab トークンの境界で判定したあと，分かち書きした文字列への正規表現照合へ進みます．英語モードは従来どおりです．詳しくは [照合の仕組み](architecture.ja.md) を参照してください．
@@ -80,6 +72,7 @@ let second = extract_keywords(text_b, load_keywords(), Language::English);
 ### 型
 
 ```rust
+#[non_exhaustive]
 pub struct Keyword {
     pub word: String,
     pub alias: String,
@@ -93,6 +86,7 @@ pub enum Language {
     Japanese,
 }
 
+#[non_exhaustive]
 pub enum Category {
     MachineLearning,
     NaturalLanguageProcessing,
@@ -103,10 +97,25 @@ pub enum Category {
     Topic,
     Task,
     Other,
+    Custom(String),
 }
 ```
 
-`Keyword` は `Clone`，`Debug`，`PartialEq`，`Serialize`，`Deserialize` を derive しています．各フィールドの説明は [キーワードデータベース](keywords.ja.md) にあります．
+`Keyword` と `Category` は non-exhaustive です．キーワードは `Keyword::new(word, score, language)` で作ります．`alias` は `word`，`category` は `Other` になり，`with_alias` と `with_category` で変更できます．
+
+```rust
+use keywords::rsc::{Category, Keyword, Language};
+
+let keyword = Keyword::new("Prompt Injection", 10, Language::English)
+    .with_alias("Prompt injection")
+    .with_category(Category::Security);
+```
+
+組み込みカテゴリ名は上の `Custom` を除く 9 種類です．それ以外の空でない文字列は `Category::Custom` になります．周囲の空白を除いたあと，名前を大文字小文字まで完全一致で判定します．空文字列は JSON ではエラーとなり，`From`／`FromStr` では `Other` になります．`as_str()` と `Display` は保持している名前を返します．等価性とハッシュも名前を基準にするため，`Category::Custom("Security".into())` と `Category::Security` は等しく，ハッシュ集合でも同じ要素になります．列挙が non-exhaustive なので，利用側の `match` にはワイルドカードの arm が必要です．
+
+`KeywordOverride` も non-exhaustive です．`KeywordOverride::new(word)` と，`with_score`，`with_alias`，`with_language`，`with_category`，`disabled` の builder で作ります．
+
+`Language` は `Copy`，`Eq`，`Hash` を実装します．各フィールドの説明は [キーワードデータベース](keywords.ja.md) にあります．
 
 `Keyword::get_keyword_ptn()` はその項目のために組み立てられた正規表現を返します．なぜ一致した（しなかった）のかを調べるときに役立ちます．
 
@@ -145,17 +154,17 @@ pub struct MeCabToken {
 
 MeCab が機械学習・セキュリティ用語を分割してしまわないよう，1,000 語を超えるユーザ辞書を crate に埋め込んでいます．
 
-`add_word_to_user_dic(word)` は，ワークスペースルートからの起動を前提に，相対パス `keyword-tools/mecab/dic/user_dic.csv` へ語を追記します．ファイルが存在すれば現在のディスク内容で重複を判定し，存在しなければ実行中のバイナリに埋め込まれた辞書で判定します．末尾の改行が無ければ補ってから追記し，カンマを含む語も 1 つの CSV フィールドとしてエスケープします．新しい行は既存と同じ形式です．
+リポジトリのユーザ辞書へ語を加える場合は，`keyword-tools/mecab/dic/user_dic.csv` を直接編集します．ヘッダなしの既存 CSV 形式を保ってください．
 
 ```text
 "word",1000,1000,0,"Custom Noun","word"
 ```
 
-辞書はコンパイル時に埋め込まれるため，追加内容が分かち書きに反映されるのは次回ビルド以降です．
+必要に応じて CSV フィールドをエスケープし，重複行を避けてください．辞書はコンパイル時に埋め込まれるため，追加内容が分かち書きに反映されるのは次回ビルド以降です．
 
 ## エラーと panic
 
-`try_load_*`，`load_*_from_reader`，`merge_keywords` は panic せず，`KeywordsError` を返します．従来の `load_keywords_from_rsc` はファイルまたは JSON のエラーで引き続き panic し，`load_keywords` は埋め込まれた JSON が不正な場合に panic します．
+パスからの読み込み関数，`load_*_from_reader`，`merge_keywords` は panic せず，`KeywordsError` を返します．`load_keywords` が panic するのは，crate に埋め込まれた JSON が不正な場合だけです．
 
 MeCab の準備では，復旧できない初期化エラーに引き続き panic を使います．ダウンロードが失敗した場合は原因となった HTTP ステータスや IO エラーを載せて panic し，同じ内容が `log` クレート経由でも出力されるため，logger を入れておけば stderr を収集していない環境でも原因を追えます．
 

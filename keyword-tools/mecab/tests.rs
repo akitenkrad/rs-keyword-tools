@@ -151,9 +151,6 @@ impl Scratch {
     fn installed(&self) -> std::path::PathBuf {
         self.dic_dir().join(MECAB_DIC)
     }
-    fn file(&self, name: &str) -> std::path::PathBuf {
-        self.root.join(name)
-    }
 }
 
 impl Drop for Scratch {
@@ -400,72 +397,5 @@ fn test_sweep_spares_staging_that_is_not_stale_yet() {
     assert!(
         fresh.exists(),
         "a run still in flight must keep its directory"
-    );
-}
-
-#[test]
-fn test_add_word_to_user_dic_at_preserves_a_disk_duplicate() {
-    let s = Scratch::new("user-dic-duplicate");
-    let path = s.file("user_dic.csv");
-    let contents = b"\"Disk Only\",1000,1000,0,\"Custom Noun\",\"Disk Only\"\n";
-    std::fs::write(&path, contents).unwrap();
-
-    add_word_to_user_dic_at(&path, "Disk Only");
-
-    assert_eq!(std::fs::read(path).unwrap(), contents);
-}
-
-#[test]
-fn test_add_word_to_user_dic_at_uses_embedded_dictionary_when_file_is_missing() {
-    let s = Scratch::new("user-dic-embedded-duplicate");
-    let path = s.file("user_dic.csv");
-
-    add_word_to_user_dic_at(&path, "AI");
-
-    assert!(
-        !path.exists(),
-        "an embedded duplicate must not create a file"
-    );
-}
-
-#[test]
-fn test_add_word_to_user_dic_at_prefers_existing_disk_contents() {
-    let s = Scratch::new("user-dic-disk-precedence");
-    let path = s.file("user_dic.csv");
-    std::fs::write(
-        &path,
-        b"\"Existing\",1000,1000,0,\"Custom Noun\",\"Existing\"\n",
-    )
-    .unwrap();
-
-    add_word_to_user_dic_at(&path, "AI");
-
-    let records = csv::ReaderBuilder::new()
-        .has_headers(false)
-        .from_path(path)
-        .unwrap()
-        .records()
-        .map(Result::unwrap)
-        .collect::<Vec<_>>();
-    assert_eq!(records.len(), 2);
-    assert_eq!(records[1].get(0), Some("AI"));
-}
-
-#[test]
-fn test_add_word_to_user_dic_at_appends_csv_after_missing_newline() {
-    let s = Scratch::new("user-dic-append");
-    let path = s.file("user_dic.csv");
-    std::fs::write(
-        &path,
-        b"\"Existing\",1000,1000,0,\"Custom Noun\",\"Existing\"",
-    )
-    .unwrap();
-
-    add_word_to_user_dic_at(&path, "alpha,beta");
-
-    assert_eq!(
-        std::fs::read_to_string(path).unwrap(),
-        "\"Existing\",1000,1000,0,\"Custom Noun\",\"Existing\"\n\
-         \"alpha,beta\",1000,1000,0,\"Custom Noun\",\"alpha,beta\"\n"
     );
 }

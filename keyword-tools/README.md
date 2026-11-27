@@ -1,8 +1,8 @@
-<p align="center"><img src="https://raw.githubusercontent.com/akitenkrad/rs-keyword-tools/v1.1.0/docs/assets/hero.svg" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/akitenkrad/rs-keyword-tools/v2.0.0/docs/assets/hero.svg" width="100%"></p>
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/circleci/X1fiE4koKU88Z9sKwWoPAH/D8z2Q2gapEqvFmMEfhA7cE/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/X1fiE4koKU88Z9sKwWoPAH/D8z2Q2gapEqvFmMEfhA7cE/tree/main)
 
-**English** | [日本語](https://github.com/akitenkrad/rs-keyword-tools/blob/v1.1.0/README.ja.md)
+**English** | [日本語](https://github.com/akitenkrad/rs-keyword-tools/blob/v2.0.0/README.ja.md)
 
 # keyword-tools
 
@@ -26,7 +26,7 @@ use keywords::rsc::{extract_keywords, load_keywords, Language};
 let keywords = load_keywords();
 let text = "Large Language Models improved Text Summarization and Machine Translation.";
 
-let found = extract_keywords(text, keywords, Language::English);
+let found = extract_keywords(text, &keywords, Language::English);
 let total: isize = found.iter().map(|k| k.score).sum();
 
 println!("{} keywords, total score {}", found.len(), total);
@@ -38,7 +38,8 @@ Japanese works the same way, with `Language::Japanese`:
 use keywords::rsc::{extract_keywords, load_keywords, Language};
 
 let text = "生成AIの活用が進む一方、プロンプトインジェクションへの対策が課題となっている。";
-let found = extract_keywords(text, load_keywords(), Language::Japanese);
+let keywords = load_keywords();
+let found = extract_keywords(text, &keywords, Language::Japanese);
 ```
 
 ## Your own keywords
@@ -46,20 +47,21 @@ let found = extract_keywords(text, load_keywords(), Language::Japanese);
 Replace the bundled database with a file in the same format, or layer a small file of additions, score changes, and removals on top of it. `category` and `alias` may be omitted.
 
 ```rust
-use keywords::rsc::{load_keywords, merge_keywords, try_load_overrides_from_path};
+use keywords::rsc::{load_keywords, load_overrides_from_path, merge_keywords};
 
-let overrides = try_load_overrides_from_path("my-keywords.json")?;
+let overrides = load_overrides_from_path("my-keywords.json")?;
 let keywords = merge_keywords(load_keywords(), overrides)?;
 ```
 
-See [Keyword database](https://github.com/akitenkrad/rs-keyword-tools/blob/v1.1.0/docs/keywords.md) for both file formats.
+See [Keyword database](https://github.com/akitenkrad/rs-keyword-tools/blob/v2.0.0/docs/keywords.md) for both file formats.
 
 ## Documentation
 
-- [Library API](https://github.com/akitenkrad/rs-keyword-tools/blob/v1.1.0/docs/library.md) — types, functions, and the MeCab tokeniser
-- [Keyword database](https://github.com/akitenkrad/rs-keyword-tools/blob/v1.1.0/docs/keywords.md) — the JSON format, the score scale, and how to use your own file
-- [How matching works](https://github.com/akitenkrad/rs-keyword-tools/blob/v1.1.0/docs/architecture.md) — the English and Japanese paths, and how the dictionary is fetched and cached
+- [Library API](https://github.com/akitenkrad/rs-keyword-tools/blob/v2.0.0/docs/library.md) — types, functions, and the MeCab tokeniser
+- [Keyword database](https://github.com/akitenkrad/rs-keyword-tools/blob/v2.0.0/docs/keywords.md) — the JSON format, the score scale, and how to use your own file
+- [How matching works](https://github.com/akitenkrad/rs-keyword-tools/blob/v2.0.0/docs/architecture.md) — the English and Japanese paths, and how the dictionary is fetched and cached
+- [Migrating to 2.0](https://github.com/akitenkrad/rs-keyword-tools/blob/v2.0.0/docs/migration-2.0.md) — breaking API changes and their replacements
 
 ## License
 
-MIT. See [LICENSE](https://github.com/akitenkrad/rs-keyword-tools/blob/v1.1.0/LICENSE).
+MIT. See [LICENSE](https://github.com/akitenkrad/rs-keyword-tools/blob/v2.0.0/LICENSE).

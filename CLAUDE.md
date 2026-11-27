@@ -11,7 +11,7 @@ cargo test                           # Run all tests
 cargo test --lib                     # Library tests only
 cargo test <test_name>               # Run a single test by name
 cargo clippy                         # Lint
-cargo fmt                            # Format code
+cargo fmt -p keyword-tools           # Format this crate only
 cargo doc --open                     # Generate and view docs
 ```
 
@@ -29,10 +29,10 @@ This is a Rust workspace with a single crate (`keyword-tools`) that publishes as
 
 **Data flow:**
 1. `load_keywords()` → deserializes embedded `rsc.json` into `Vec<Keyword>`
-2. `extract_keywords(text, keywords, lang)` → for English, builds regex per keyword and matches; for Japanese, tokenizes via MeCab then matches surface forms
-3. Returns matched `Keyword` structs with score, category, and language metadata
+2. `extract_keywords(text, &keywords, lang)` → borrows the keyword slice; for English, builds regex per keyword and matches; for Japanese, tokenizes via MeCab then matches surface forms
+3. Returns cloned matching `Keyword` structs with score, category, and language metadata
 
-**Key types:** `Keyword`, `Language` (English/Japanese), `Category` (MachineLearning, NLP, Security, Organization, ComputerVision, Item, Topic, Task, Other), `MeCabToken`
+**Key types:** non-exhaustive `Keyword` (construct with `Keyword::new` and its builders), `Language` (English/Japanese), non-exhaustive `Category` (nine built-ins plus `Custom(String)`), `MeCabToken`
 
 ## Crate Configuration
 
@@ -70,7 +70,7 @@ Keywords are stored in `keyword-tools/rsc/rsc.json` in alphabetical order.
 | `alias` | Display name (usually same as word) |
 | `score` | Interest weight, currently `-30` ~ `10`. Not a neutral importance rating — see **Scoring** below |
 | `language` | `English` or `Japanese` |
-| `category` | One of: `MachineLearning`, `NaturalLanguageProcessing`, `Security`, `Organization`, `ComputerVision`, `Item`, `Topic`, `Task`, `Other` |
+| `category` | Free-form string. The built-ins are `MachineLearning`, `NaturalLanguageProcessing`, `Security`, `Organization`, `ComputerVision`, `Item`, `Topic`, `Task`, `Other`; other non-empty names become `Custom` |
 
 **Scoring:**
 
@@ -96,6 +96,8 @@ Calibrate a new entry against existing neighbours in the same area rather than i
 1. Find the correct insertion point in `keyword-tools/rsc/rsc.json`
 2. Add the entry with proper JSON formatting (trailing comma on previous entry)
 3. Run `cargo test --lib` to verify
+
+To add a MeCab user-dictionary word, edit `keyword-tools/mecab/dic/user_dic.csv` directly, preserve its headerless CSV row format, avoid duplicates, and rebuild. There is no public API that edits this repository file.
 
 **Sorting order:**
 - **English keywords** — Alphabetical order (A-Z, case-insensitive)

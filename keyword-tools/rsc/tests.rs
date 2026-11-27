@@ -1,4 +1,5 @@
 use super::*;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -30,28 +31,30 @@ impl Drop for TestDirectory {
 }
 
 fn japanese_keyword(word: &str) -> Keyword {
-    Keyword {
-        word: word.to_string(),
-        alias: word.to_string(),
-        score: 1,
-        language: Language::Japanese,
-        category: Category::Other,
-    }
+    Keyword::new(word, 1, Language::Japanese)
 }
 
 #[test]
-fn test_keywords_load() {
+fn test_bundled_keyword_database_is_unchanged() {
     let keywords = load_keywords();
-    println!("{}", keywords.len());
-    assert!(!keywords.is_empty());
-}
+    let counts = keywords.iter().fold(HashMap::new(), |mut counts, keyword| {
+        *counts.entry(keyword.category.as_str()).or_insert(0) += 1;
+        counts
+    });
 
-#[test]
-fn test_keywords_load_with_rsc() {
-    let rsc = "rsc/rsc.json";
-    let keywords = load_keywords_from_rsc(rsc);
-    println!("{}", keywords.len());
-    assert!(!keywords.is_empty());
+    assert_eq!(keywords.len(), 2134);
+    assert_eq!(counts.get("Topic"), Some(&552));
+    assert_eq!(counts.get("NaturalLanguageProcessing"), Some(&477));
+    assert_eq!(counts.get("MachineLearning"), Some(&453));
+    assert_eq!(counts.get("Security"), Some(&316));
+    assert_eq!(counts.get("Organization"), Some(&158));
+    assert_eq!(counts.get("Item"), Some(&123));
+    assert_eq!(counts.get("ComputerVision"), Some(&43));
+    assert_eq!(counts.get("Other"), Some(&12));
+    assert_eq!(counts.get("Task"), None);
+    assert!(keywords
+        .iter()
+        .all(|keyword| !matches!(keyword.category, Category::Custom(_))));
 }
 
 #[test]
@@ -68,25 +71,15 @@ fn test_keyword_deserialization_defaults_alias_and_category() {
 
     assert_eq!(
         keywords,
-        vec![Keyword {
-            word: "External Term".to_string(),
-            alias: "External Term".to_string(),
-            score: 7,
-            language: Language::English,
-            category: Category::Other,
-        }]
+        vec![Keyword::new("External Term", 7, Language::English)]
     );
 }
 
 #[test]
 fn test_keyword_serialization_keeps_all_public_fields() {
-    let keyword = Keyword {
-        word: "External Term".to_string(),
-        alias: "external".to_string(),
-        score: 7,
-        language: Language::English,
-        category: Category::Security,
-    };
+    let keyword = Keyword::new("External Term", 7, Language::English)
+        .with_alias("external")
+        .with_category(Category::Security);
 
     let value = serde_json::to_value(keyword).unwrap();
 
@@ -98,7 +91,7 @@ fn test_keyword_serialization_keeps_all_public_fields() {
 }
 
 #[test]
-fn test_unknown_category_preserves_serde_cause() {
+fn test_unknown_category_reads_as_custom_and_round_trips() {
     let json = r#"[
         {
             "word": "External Term",
@@ -108,10 +101,119 @@ fn test_unknown_category_preserves_serde_cause() {
         }
     ]"#;
 
+    let keywords = load_keywords_from_reader(json.as_bytes()).unwrap();
+    assert_eq!(
+        keywords[0].category,
+        Category::Custom("NotACategory".to_string())
+    );
+
+    let serialized = serde_json::to_string(&keywords).unwrap();
+    assert!(serialized.contains(r#""category":"NotACategory""#));
+    let round_trip: Vec<Keyword> = serde_json::from_str(&serialized).unwrap();
+    assert_eq!(round_trip, keywords);
+}
+
+#[test]
+fn test_category_conversions_distinguish_built_ins_and_custom_values() {
+    let built_ins = [
+        ("MachineLearning", Category::MachineLearning),
+        (
+            "NaturalLanguageProcessing",
+            Category::NaturalLanguageProcessing,
+        ),
+        ("Security", Category::Security),
+        ("Organization", Category::Organization),
+        ("ComputerVision", Category::ComputerVision),
+        ("Item", Category::Item),
+        ("Topic", Category::Topic),
+        ("Task", Category::Task),
+        ("Other", Category::Other),
+    ];
+
+    for (name, expected) in built_ins {
+        assert_eq!(Category::from(name), expected);
+        assert_eq!(name.parse::<Category>().unwrap(), expected);
+        assert_eq!(expected.as_str(), name);
+        assert_eq!(expected.to_string(), name);
+    }
+
+    assert_eq!(
+        Category::from("Unlisted"),
+        Category::Custom("Unlisted".to_string())
+    );
+    assert_eq!(
+        Category::from("security"),
+        Category::Custom("security".to_string())
+    );
+    assert_eq!(Category::from("  Security \n"), Category::Security);
+    assert_eq!(
+        Category::from(String::from("  New Area  ")),
+        Category::Custom("New Area".into())
+    );
+    assert_eq!(Category::from(" \t "), Category::Other);
+    assert_eq!("".parse::<Category>().unwrap(), Category::Other);
+}
+
+#[test]
+fn test_category_serde_trims_and_rejects_empty_strings() {
+    assert_eq!(
+        serde_json::from_str::<Category>(r#""  New Area  ""#).unwrap(),
+        Category::Custom("New Area".to_string())
+    );
+    assert!(serde_json::from_str::<Category>(r#""   ""#).is_err());
+    assert!(serde_json::from_str::<Category>(r#""""#).is_err());
+    assert!(load_keywords_from_reader(
+        r#"[{"word":"Term","score":1,"language":"English","category":""}]"#.as_bytes()
+    )
+    .is_err());
+}
+
+#[test]
+fn test_custom_category_equal_to_built_in_has_the_same_hash() {
+    let mut categories = HashSet::new();
+    categories.insert(Category::Security);
+    categories.insert(Category::Custom("Security".to_string()));
+
+    assert_eq!(categories.len(), 1);
+    assert!(Category::Custom("Security".to_string()) == Category::Security);
+}
+
+#[test]
+fn test_keyword_new_and_builders_apply_defaults_and_overrides() {
+    let keyword = Keyword::new("Term", 4, Language::English);
+    assert_eq!(keyword.word, "Term");
+    assert_eq!(keyword.alias, "Term");
+    assert_eq!(keyword.score, 4);
+    assert_eq!(keyword.language, Language::English);
+    assert_eq!(keyword.category, Category::Other);
+
+    let keyword = keyword.with_alias("Display Term").with_category("Security");
+    assert_eq!(keyword.alias, "Display Term");
+    assert_eq!(keyword.category, Category::Security);
+}
+
+#[test]
+fn test_keyword_explicit_null_category_remains_a_type_error() {
+    let json = r#"[{"word":"Term","score":1,"language":"English","category":null}]"#;
     let error = load_keywords_from_reader(json.as_bytes()).unwrap_err();
 
     assert!(matches!(error, KeywordsError::Json { .. }));
-    assert!(error.to_string().contains("unknown variant `NotACategory`"));
+    assert!(error.to_string().contains("invalid type"));
+}
+
+#[test]
+fn test_keyword_override_reads_custom_category_and_explicit_null_as_none() {
+    let custom =
+        load_overrides_from_reader(r#"[{"word":"Term","category":"ResearchArea"}]"#.as_bytes())
+            .unwrap();
+    assert_eq!(
+        custom[0].category,
+        Some(Category::Custom("ResearchArea".to_string()))
+    );
+
+    let null =
+        load_overrides_from_reader(r#"[{"word":"Term","category":null}]"#.as_bytes()).unwrap();
+    assert_eq!(null[0].category, None);
 }
 
 #[test]
@@ -153,14 +255,14 @@ fn test_path_loaders_include_path_in_errors() {
     let broken_path = directory.path().join("broken.json");
     std::fs::write(&broken_path, b"[{").unwrap();
 
-    let json_error = try_load_keywords_from_path(&broken_path).unwrap_err();
+    let json_error = load_keywords_from_path(&broken_path).unwrap_err();
     assert!(matches!(json_error, KeywordsError::Json { .. }));
     assert!(json_error
         .to_string()
         .contains(broken_path.to_string_lossy().as_ref()));
 
     let missing_path = directory.path().join("missing.json");
-    let io_error = try_load_keywords_from_path(&missing_path).unwrap_err();
+    let io_error = load_keywords_from_path(&missing_path).unwrap_err();
     assert!(matches!(io_error, KeywordsError::Io { .. }));
     assert!(io_error
         .to_string()
@@ -173,14 +275,14 @@ fn test_override_path_loader_distinguishes_json_and_io_errors() {
     let broken_path = directory.path().join("broken-overrides.json");
     std::fs::write(&broken_path, b"not json").unwrap();
 
-    let json_error = try_load_overrides_from_path(&broken_path).unwrap_err();
+    let json_error = load_overrides_from_path(&broken_path).unwrap_err();
     assert!(matches!(json_error, KeywordsError::Json { .. }));
     assert!(json_error
         .to_string()
         .contains(broken_path.to_string_lossy().as_ref()));
 
     let missing_path = directory.path().join("missing-overrides.json");
-    let io_error = try_load_overrides_from_path(&missing_path).unwrap_err();
+    let io_error = load_overrides_from_path(&missing_path).unwrap_err();
     assert!(matches!(io_error, KeywordsError::Io { .. }));
     assert!(io_error
         .to_string()
@@ -196,24 +298,38 @@ fn test_bundled_keywords_match_reader_loading() {
 }
 
 fn english_keyword(word: &str, alias: &str, score: isize, category: Category) -> Keyword {
-    Keyword {
-        word: word.to_string(),
-        alias: alias.to_string(),
-        score,
-        language: Language::English,
-        category,
-    }
+    Keyword::new(word, score, Language::English)
+        .with_alias(alias)
+        .with_category(category)
 }
 
 fn keyword_override(word: &str) -> KeywordOverride {
-    KeywordOverride {
-        word: word.to_string(),
-        score: None,
-        alias: None,
-        language: None,
-        category: None,
-        disabled: false,
-    }
+    KeywordOverride::new(word)
+}
+
+#[test]
+fn test_keyword_override_builders_set_fields() {
+    let o = KeywordOverride::new("Term")
+        .with_score(4)
+        .with_alias("Alias")
+        .with_language(Language::Japanese)
+        .with_category("Custom Area")
+        .disabled();
+    assert_eq!(o.word, "Term");
+    assert_eq!(o.score, Some(4));
+    assert_eq!(o.alias.as_deref(), Some("Alias"));
+    assert_eq!(o.language, Some(Language::Japanese));
+    assert_eq!(
+        o.category,
+        Some(Category::Custom("Custom Area".to_string()))
+    );
+    assert!(o.disabled);
+    let empty = KeywordOverride::new("Term");
+    assert_eq!(
+        (empty.score, empty.alias, empty.language, empty.category),
+        (None, None, None, None)
+    );
+    assert!(!empty.disabled);
 }
 
 #[test]
@@ -224,7 +340,9 @@ fn test_merge_overwrites_only_specified_fields_case_insensitively() {
 
     let merged = merge_keywords(vec![base.clone()], vec![replacement]).unwrap();
 
-    assert_eq!(merged, vec![Keyword { score: 9, ..base }]);
+    let mut expected = base;
+    expected.score = 9;
+    assert_eq!(merged, vec![expected]);
 }
 
 #[test]
@@ -263,20 +381,10 @@ fn test_merge_appends_new_keywords_in_override_order_with_defaults() {
         merged,
         vec![
             base,
-            Keyword {
-                word: "First New".to_string(),
-                alias: "First New".to_string(),
-                score: 4,
-                language: Language::English,
-                category: Category::Other,
-            },
-            Keyword {
-                word: "Second New".to_string(),
-                alias: "second".to_string(),
-                score: 5,
-                language: Language::Japanese,
-                category: Category::Task,
-            },
+            Keyword::new("First New", 4, Language::English),
+            Keyword::new("Second New", 5, Language::Japanese)
+                .with_alias("second")
+                .with_category(Category::Task),
         ]
     );
 }
@@ -339,7 +447,7 @@ fn test_override_reader_and_merged_keywords_work_with_extraction() {
 
     let extracted = extract_keywords(
         "Disabled Term and Added Term are mentioned.",
-        merged,
+        &merged,
         Language::English,
     );
 
@@ -349,13 +457,9 @@ fn test_override_reader_and_merged_keywords_work_with_extraction() {
 
 #[test]
 fn test_keyword_get_keyword_ptn() {
-    let keyword = Keyword {
-        word: "Transformer".to_string(),
-        alias: "ML".to_string(),
-        score: 10,
-        language: Language::English,
-        category: Category::MachineLearning,
-    };
+    let keyword = Keyword::new("Transformer", 10, Language::English)
+        .with_alias("ML")
+        .with_category(Category::MachineLearning);
     let re_str = keyword.get_keyword_ptn();
     let re = Regex::new(&re_str).unwrap();
     assert!(re.is_match("Transformer"));
@@ -377,13 +481,8 @@ fn test_keyword_get_keyword_ptn() {
 
 #[test]
 fn test_keyword_ptn_escapes_metacharacters() {
-    let keyword = Keyword {
-        word: "GPT-5.4".to_string(),
-        alias: "GPT-5.4".to_string(),
-        score: 10,
-        language: Language::English,
-        category: Category::MachineLearning,
-    };
+    let keyword =
+        Keyword::new("GPT-5.4", 10, Language::English).with_category(Category::MachineLearning);
     let re = Regex::new(&keyword.get_keyword_ptn()).unwrap();
     assert!(re.is_match("we tested GPT-5.4 here"));
     // the `.` must be literal, not a wildcard
@@ -391,13 +490,8 @@ fn test_keyword_ptn_escapes_metacharacters() {
     assert!(!re.is_match("we tested GPT-5,4 here"));
 
     // separators stay flexible: `-` and ` ` both collapse to an optional separator
-    let keyword = Keyword {
-        word: "Cyber Attack".to_string(),
-        alias: "Cyber Attack".to_string(),
-        score: 1,
-        language: Language::English,
-        category: Category::Security,
-    };
+    let keyword =
+        Keyword::new("Cyber Attack", 1, Language::English).with_category(Category::Security);
     let re = Regex::new(&keyword.get_keyword_ptn()).unwrap();
     assert!(re.is_match("a CyberAttack happened"));
     assert!(re.is_match("a Cyber-Attack happened"));
@@ -408,7 +502,7 @@ fn test_keyword_ptn_escapes_metacharacters() {
 fn test_extract_keywords_english() {
     let text = "This is a Transformer model.";
     let keywords = load_keywords();
-    let extracted_keywords = extract_keywords(text, keywords, Language::English);
+    let extracted_keywords = extract_keywords(text, &keywords, Language::English);
     println!("{:?}", extracted_keywords);
     assert!(!extracted_keywords.is_empty());
 }
@@ -417,7 +511,7 @@ fn test_extract_keywords_english() {
 fn test_extract_keywords_japanese() {
     let text = "これはTransformerモデルです。";
     let keywords = load_keywords();
-    let extracted_keywords = extract_keywords(text, keywords, Language::Japanese);
+    let extracted_keywords = extract_keywords(text, &keywords, Language::Japanese);
     println!("{:?}", extracted_keywords);
     assert!(!extracted_keywords.is_empty());
 }
@@ -437,7 +531,8 @@ fn test_japanese_matching_rejects_substrings_without_valid_boundaries() {
     ];
 
     for (word, text) in cases {
-        let extracted = extract_keywords(text, vec![japanese_keyword(word)], Language::Japanese);
+        let keywords = [japanese_keyword(word)];
+        let extracted = extract_keywords(text, &keywords, Language::Japanese);
         assert!(extracted.is_empty(), "{word:?} must not match {text:?}");
     }
 }
@@ -463,7 +558,7 @@ fn test_japanese_matching_accepts_script_and_token_boundaries() {
             .iter()
             .map(|word| japanese_keyword(word))
             .collect::<Vec<_>>();
-        let extracted = extract_keywords(text, keywords.clone(), Language::Japanese);
+        let extracted = extract_keywords(text, &keywords, Language::Japanese);
         assert_eq!(extracted, keywords, "unexpected matches for {text:?}");
     }
 }
@@ -488,7 +583,7 @@ fn test_japanese_matching_accepts_any_boundary_valid_occurrence() {
 
     let extracted = extract_keywords(
         "RAIDを構成し，AIを導入した。",
-        vec![keyword.clone()],
+        std::slice::from_ref(&keyword),
         Language::Japanese,
     );
 
@@ -497,13 +592,7 @@ fn test_japanese_matching_accepts_any_boundary_valid_occurrence() {
 
 #[test]
 fn test_compiled_regex_is_reused() {
-    let keyword = Keyword {
-        word: "Cache Probe 87421".to_string(),
-        alias: "cache-probe".to_string(),
-        score: 1,
-        language: Language::English,
-        category: Category::Other,
-    };
+    let keyword = Keyword::new("Cache Probe 87421", 1, Language::English).with_alias("cache-probe");
     let pattern = keyword.get_keyword_ptn();
 
     let first = compiled_regex(&pattern);
@@ -522,19 +611,14 @@ fn test_invalid_regex_panic_does_not_poison_the_cache() {
 
 #[test]
 fn test_japanese_substring_match_does_not_compile_regex() {
-    let keyword = Keyword {
-        word: "直接一致キャッシュ確認語".to_string(),
-        alias: "cache-probe-ja".to_string(),
-        score: 1,
-        language: Language::Japanese,
-        category: Category::Other,
-    };
+    let keyword = Keyword::new("直接一致キャッシュ確認語", 1, Language::Japanese)
+        .with_alias("cache-probe-ja");
     let pattern = keyword.get_keyword_ptn();
     REGEX_CACHE.lock().unwrap().remove(&pattern);
 
     let extracted = extract_keywords(
         "これは直接一致キャッシュ確認語を含みます。",
-        vec![keyword.clone()],
+        std::slice::from_ref(&keyword),
         Language::Japanese,
     );
 
@@ -549,9 +633,10 @@ fn test_each_keywords() {
         let surface = kw.word.clone();
         let text_en = format!("This is {} .", surface);
         let text_ja = format!("これは{}です。", surface);
-        let extracted_keywords_en = extract_keywords(&text_en, vec![kw.clone()], Language::English);
+        let extracted_keywords_en =
+            extract_keywords(&text_en, std::slice::from_ref(&kw), Language::English);
         let extracted_keywords_ja =
-            extract_keywords(&text_ja, vec![kw.clone()], Language::Japanese);
+            extract_keywords(&text_ja, std::slice::from_ref(&kw), Language::Japanese);
 
         if !extracted_keywords_en.contains(&kw) {
             println!(
@@ -573,8 +658,19 @@ fn test_sample_text() {
     let keywords = load_keywords();
     let text = "After the introduction of Large Language Models (LLMs), there have been substantial improvements in the performance of Natural Language Generation (NLG) tasks, including Text Summarization and Machine Translation.";
 
-    let extracted_kwds = extract_keywords(text, keywords, Language::English);
+    let extracted_kwds = extract_keywords(text, &keywords, Language::English);
 
     println!("{:?}", extracted_kwds);
     assert!(!extracted_kwds.is_empty());
+}
+
+#[test]
+fn test_extract_keywords_can_reuse_the_same_slice() {
+    let keywords = vec![Keyword::new("Transformer", 10, Language::English)];
+
+    let first = extract_keywords("A Transformer model.", &keywords, Language::English);
+    let second = extract_keywords("A Transformer model.", &keywords, Language::English);
+
+    assert_eq!(first, second);
+    assert_eq!(first, keywords);
 }

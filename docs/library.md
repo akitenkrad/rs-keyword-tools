@@ -9,39 +9,29 @@ Everything lives under the `keywords` library name, in two modules: `keywords::r
 ### Loading keywords
 
 ```rust
-use keywords::rsc::{load_keywords, load_keywords_from_rsc};
+use keywords::rsc::{load_keywords, load_keywords_from_path, KeywordsError};
 
 // The database bundled with the crate.
 let keywords = load_keywords();
 
 // Your own file, in the same JSON format.
-let keywords = load_keywords_from_rsc("path/to/keywords.json");
-```
-
-`load_keywords()` deserialises a JSON document embedded at compile time, so it needs no files at runtime. `load_keywords_from_rsc()` reads the path you give it. Both panic if the JSON cannot be parsed.
-
-For an external database in an application, prefer the non-panicking loader:
-
-```rust
-use keywords::rsc::{try_load_keywords_from_path, KeywordsError};
-
 fn main() -> Result<(), KeywordsError> {
-    let keywords = try_load_keywords_from_path("path/to/keywords.json")?;
+    let keywords = load_keywords_from_path("path/to/keywords.json")?;
     Ok(())
 }
 ```
 
-`load_keywords_from_reader(reader)` provides the same validation for any `std::io::Read`. Both functions return `KeywordsError::Io` or `KeywordsError::Json`; path-based errors include the path. An external keyword may omit `alias` (it defaults to `word`) and `category` (it defaults to `Other`), while `word`, `score`, and `language` remain required.
+`load_keywords()` deserialises JSON embedded at compile time, so it needs no files at runtime. `load_keywords_from_path(path)` and `load_keywords_from_reader(reader)` return `KeywordsError::Io` or `KeywordsError::Json` rather than panicking; path-based errors include the path. An external keyword may omit `alias` (it defaults to `word`) and `category` (it defaults to `Other`), while `word`, `score`, and `language` remain required. An explicit `null` is not the same as omission and remains an error for these fields, preserving the 1.1 behaviour.
 
 To keep the bundled database and add, replace, or disable selected terms, load an override file and merge it:
 
 ```rust
 use keywords::rsc::{
-    load_keywords, merge_keywords, try_load_overrides_from_path, KeywordsError,
+    load_keywords, load_overrides_from_path, merge_keywords, KeywordsError,
 };
 
 fn main() -> Result<(), KeywordsError> {
-    let overrides = try_load_overrides_from_path("path/to/keyword-overrides.json")?;
+    let overrides = load_overrides_from_path("path/to/keyword-overrides.json")?;
     let keywords = merge_keywords(load_keywords(), overrides)?;
     Ok(())
 }
@@ -49,7 +39,7 @@ fn main() -> Result<(), KeywordsError> {
 
 Overrides match `word` case-insensitively. Existing entries retain unspecified fields, `disabled: true` removes a match, and complete new entries are appended after the bundled entries. `load_overrides_from_reader(reader)` accepts an override array from another reader.
 
-A command-line application can accept `--keywords <path>` (or an environment variable), call `try_load_keywords_from_path` when it is set, and otherwise fall back to `load_keywords()`.
+A command-line application can accept `--keywords <path>` (or an environment variable), call `load_keywords_from_path` when it is set, and otherwise fall back to `load_keywords()`.
 
 ### Extracting keywords
 
@@ -57,7 +47,8 @@ A command-line application can accept `--keywords <path>` (or an environment var
 use keywords::rsc::{extract_keywords, load_keywords, Language};
 
 let text = "Large Language Models improved Text Summarization and Machine Translation.";
-let found = extract_keywords(text, load_keywords(), Language::English);
+let keywords = load_keywords();
+let found = extract_keywords(text, &keywords, Language::English);
 
 for keyword in &found {
     println!("{} ({:?}) score {}", keyword.word, keyword.category, keyword.score);
@@ -68,11 +59,12 @@ for keyword in &found {
 
 Compiled regular expressions are cached by pattern for the lifetime of the process, so later scans do not compile the same keyword patterns again.
 
-Note that it takes the keyword list **by value**. Call `load_keywords()` again, or clone the vector, if you need to scan a second text:
+The keyword list is borrowed as a slice. You can therefore scan multiple texts with the same database; matched `Keyword` values are cloned into each result:
 
 ```rust
-let first = extract_keywords(text_a, load_keywords(), Language::English);
-let second = extract_keywords(text_b, load_keywords(), Language::English);
+let keywords = load_keywords();
+let first = extract_keywords(text_a, &keywords, Language::English);
+let second = extract_keywords(text_b, &keywords, Language::English);
 ```
 
 The `Language` argument selects the matching strategy, not a filter over the database: every entry is tried in whichever mode you pass. Japanese mode checks raw occurrences against script and MeCab-token boundaries before using a tokenised regular-expression fallback; English mode is unchanged. See [How matching works](architecture.md).
@@ -80,6 +72,7 @@ The `Language` argument selects the matching strategy, not a filter over the dat
 ### Types
 
 ```rust
+#[non_exhaustive]
 pub struct Keyword {
     pub word: String,
     pub alias: String,
@@ -93,6 +86,7 @@ pub enum Language {
     Japanese,
 }
 
+#[non_exhaustive]
 pub enum Category {
     MachineLearning,
     NaturalLanguageProcessing,
@@ -103,10 +97,25 @@ pub enum Category {
     Topic,
     Task,
     Other,
+    Custom(String),
 }
 ```
 
-`Keyword` derives `Clone`, `Debug`, `PartialEq`, `Serialize`, and `Deserialize`. The fields are described in [Keyword database](keywords.md).
+`Keyword` and `Category` are non-exhaustive. Construct keywords with `Keyword::new(word, score, language)`, which defaults `alias` to `word` and `category` to `Other`, and customise them with `with_alias` and `with_category`:
+
+```rust
+use keywords::rsc::{Category, Keyword, Language};
+
+let keyword = Keyword::new("Prompt Injection", 10, Language::English)
+    .with_alias("Prompt injection")
+    .with_category(Category::Security);
+```
+
+The nine built-in category names are the variants shown above except `Custom`. Any other non-empty string becomes `Category::Custom`; matching is exact and case-sensitive after surrounding whitespace is trimmed. An empty string is rejected in JSON and maps to `Other` through `From`/`FromStr`. `as_str()` and `Display` return the stored name. Equality and hashing compare that name, so `Category::Custom("Security".into())` equals `Category::Security` and occupies the same hash-set entry. Because the enum is non-exhaustive, downstream `match` expressions need a wildcard arm.
+
+`KeywordOverride` is also non-exhaustive; build it with `KeywordOverride::new(word)` and `with_score`, `with_alias`, `with_language`, `with_category`, and `disabled`.
+
+`Language` implements `Copy`, `Eq`, and `Hash`. The fields are described in [Keyword database](keywords.md).
 
 `Keyword::get_keyword_ptn()` returns the regular expression built for that keyword, which is useful when you want to understand why something did or did not match.
 
@@ -145,17 +154,17 @@ The first call initialises the tokeniser, which downloads and unpacks the dictio
 
 The crate embeds a user dictionary of over a thousand machine-learning and security terms so that MeCab keeps them together as single tokens instead of splitting them.
 
-`add_word_to_user_dic(word)` appends a word to the relative path `keyword-tools/mecab/dic/user_dic.csv`, intended for a process started at the workspace root. If that file exists, duplicate detection reads its current contents; if it does not, duplicate detection falls back to the dictionary embedded in the running binary. A missing final newline is repaired before appending, and CSV escaping keeps words containing commas in one field. New rows use the existing format:
+To add a word in a repository checkout, edit `keyword-tools/mecab/dic/user_dic.csv` directly. Keep its headerless CSV format:
 
 ```text
 "word",1000,1000,0,"Custom Noun","word"
 ```
 
-The addition takes effect on the next build rather than immediately because the dictionary is embedded at compile time.
+CSV-escape fields when necessary and avoid duplicate rows. The addition takes effect on the next build rather than immediately because the dictionary is embedded at compile time.
 
 ## Errors and panics
 
-The `try_load_*`, `load_*_from_reader`, and `merge_keywords` APIs return `KeywordsError` instead of panicking. The legacy `load_keywords_from_rsc` function still panics on file or JSON errors, and `load_keywords` panics if the embedded JSON is invalid.
+The path loaders, `load_*_from_reader`, and `merge_keywords` return `KeywordsError` instead of panicking. `load_keywords` panics only if the JSON embedded in the crate is invalid.
 
 MeCab setup still uses panic for unrecoverable initialisation failures. A download that fails includes the HTTP status or IO error that caused it, and the same message is written through the `log` crate, so installing a logger surfaces it even where stderr is not collected.
 

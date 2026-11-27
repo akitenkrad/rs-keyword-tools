@@ -24,7 +24,7 @@ use keywords::rsc::{extract_keywords, load_keywords, Language};
 let keywords = load_keywords();
 let text = "Large Language Models improved Text Summarization and Machine Translation.";
 
-let found = extract_keywords(text, keywords, Language::English);
+let found = extract_keywords(text, &keywords, Language::English);
 let total: isize = found.iter().map(|k| k.score).sum();
 
 println!("{} keywords, total score {}", found.len(), total);
@@ -36,7 +36,8 @@ println!("{} keywords, total score {}", found.len(), total);
 use keywords::rsc::{extract_keywords, load_keywords, Language};
 
 let text = "生成AIの活用が進む一方、プロンプトインジェクションへの対策が課題となっている。";
-let found = extract_keywords(text, load_keywords(), Language::Japanese);
+let keywords = load_keywords();
+let found = extract_keywords(text, &keywords, Language::Japanese);
 ```
 
 ## 独自のキーワード
@@ -44,9 +45,9 @@ let found = extract_keywords(text, load_keywords(), Language::Japanese);
 同梱のデータベースは，同じ形式のファイルで丸ごと差し替えるか，追加・スコア変更・無効化だけを書いた小さなファイルを上に重ねられます．`category` と `alias` は省略できます．
 
 ```rust
-use keywords::rsc::{load_keywords, merge_keywords, try_load_overrides_from_path};
+use keywords::rsc::{load_keywords, load_overrides_from_path, merge_keywords};
 
-let overrides = try_load_overrides_from_path("my-keywords.json")?;
+let overrides = load_overrides_from_path("my-keywords.json")?;
 let keywords = merge_keywords(load_keywords(), overrides)?;
 ```
 
@@ -57,6 +58,7 @@ let keywords = merge_keywords(load_keywords(), overrides)?;
 - [ライブラリ API](docs/library.ja.md) — 型・関数と MeCab 分かち書き
 - [キーワードデータベース](docs/keywords.ja.md) — JSON 形式，スコアの尺度，独自ファイルの使い方
 - [照合の仕組み](docs/architecture.ja.md) — 英語・日本語それぞれの照合経路と，辞書の取得・キャッシュ
+- [2.0 への移行](docs/migration-2.0.ja.md) — 破壊的な API 変更と置き換え方法
 
 ## ライセンス
 

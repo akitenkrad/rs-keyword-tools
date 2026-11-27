@@ -10,25 +10,25 @@
 //! use keywords::rsc::{extract_keywords, load_keywords, Language};
 //!
 //! let text = "Large Language Models improved Text Summarization.";
-//! let found = extract_keywords(text, load_keywords(), Language::English);
+//! let keywords = load_keywords();
+//! let found = extract_keywords(text, &keywords, Language::English);
 //! let total: isize = found.iter().map(|k| k.score).sum();
 //! ```
 //!
 //! A database of 2,134 terms is embedded in the crate. External databases can replace it
-//! through [`rsc::try_load_keywords_from_path`], or [`rsc::merge_keywords`] can add,
+//! through [`rsc::load_keywords_from_path`], or [`rsc::merge_keywords`] can add,
 //! replace, and disable individual entries using [`rsc::KeywordOverride`].
 //!
 //! ```no_run
-//! use keywords::rsc::{load_keywords, merge_keywords, try_load_overrides_from_path};
+//! use keywords::rsc::{load_keywords, load_overrides_from_path, merge_keywords};
 //!
-//! let overrides = try_load_overrides_from_path("keyword-overrides.json")?;
+//! let overrides = load_overrides_from_path("keyword-overrides.json")?;
 //! let keywords = merge_keywords(load_keywords(), overrides)?;
 //! # Ok::<(), keywords::rsc::KeywordsError>(())
 //! ```
 //!
-//! The legacy [`rsc::load_keywords_from_rsc`] loader remains available and panics on
-//! read or parse failure. The first Japanese tokenisation downloads a MeCab dictionary
-//! (about 66 MB) to `~/.mecab/dic/` and caches it there. On Windows, that directory is
+//! The first Japanese tokenisation downloads a MeCab dictionary (about 66 MB) to
+//! `~/.mecab/dic/` and caches it there. On Windows, that directory is
 //! `%USERPROFILE%\.mecab\dic\`.
 
 pub mod mecab;
